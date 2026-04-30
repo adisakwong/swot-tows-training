@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vision Prompt Builder | ระบบสร้างคำสั่งเอกสารวิสัยทัศน์สุขภาพชุมชน</title>
+    <!-- Tailwind CSS CDN + Font Awesome + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.02);
+        }
+        .step-badge {
+            transition: all 0.2s ease;
+        }
+        textarea {
+            resize: vertical;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .copy-btn:active {
+            transform: scale(0.96);
+        }
+        .gradient-border {
+            background: linear-gradient(120deg, #0f766e, #14b8a6, #3b82f6);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6 font-sans">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8 mt-2">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-100 text-teal-700 shadow-md mb-3">
+                <i class="fas fa-stethoscope text-3xl"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight">🧠 Vision Prompt Builder</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto mt-2 text-base">สร้างคำสั่ง (Prompt) สำหรับ AI <br> เพื่อร่างเอกสาร <strong>“ข้อเสนอวิสัยทัศน์/แนวคิดพัฒนางาน”</strong> ด้านสุขภาพปฐมภูมิ<br>สอดคล้องมาตรฐานตำแหน่ง ยุทธศาสตร์จังหวัด และกรอบการประเมินท้องถิ่น</p>
+            <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs text-slate-500">
+                <span class="bg-white/60 px-3 py-1 rounded-full shadow-sm"><i class="fas fa-check-circle text-teal-600"></i> กรอบ 9 หัวข้อ</span>
+                <span class="bg-white/60 px-3 py-1 rounded-full shadow-sm"><i class="fas fa-chart-line"></i> ตัวชี้วัด + TOWS</span>
+                <span class="bg-white/60 px-3 py-1 rounded-full shadow-sm"><i class="fas fa-hand-holding-heart"></i> ชุมชนมีส่วนร่วม</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- LEFT PANEL: FORM BUILDER -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl card-shadow p-6 lg:p-7 border border-white/50">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-5">
+                    <i class="fas fa-sliders-h text-teal-700 text-xl"></i>
+                    <h2 class="text-xl font-bold text-slate-800">⚙️ กำหนดรายละเอียดวิสัยทัศน์</h2>
+                </div>
+                
+                <form id="promptForm" class="space-y-5">
+                    <!-- ชื่อเรื่อง -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1"><i class="fas fa-heading text-teal-600 mr-1"></i> ชื่อข้อเสนอ (หัวข้อวิสัยทัศน์)</label>
+                        <input type="text" id="visionTitle" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-400 transition" value="การพัฒนาระบบบริการคลินิกเบาหวานที่ชุมชนมีส่วนร่วมอย่างยั่งยืน">
+                        <p class="text-xs text-slate-400 mt-1">เช่น การพัฒนาระบบบริการคลินิกเบาหวาน, การดูแลผู้สูงอายุติดบ้าน ฯลฯ</p>
+                    </div>
+
+                    <!-- ตำแหน่งที่ขอประเมิน -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1"><i class="fas fa-user-md text-teal-600 mr-1"></i> ตำแหน่ง/ระดับที่ขอประเมิน</label>
+                        <select id="positionLevel" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 bg-white focus:ring-2 focus:ring-teal-400">
+                            <option value="พยาบาลวิชาชีพ ระดับชำนาญการพิเศษ" selected>พยาบาลวิชาชีพ ระดับชำนาญการพิเศษ</option>
+                            <option value="พยาบาลวิชาชีพ ระดับชำนาญการ">พยาบาลวิชาชีพ ระดับชำนาญการ</option>
+                            <option value="นักวิชาการสาธารณสุข ระดับชำนาญการพิเศษ">นักวิชาการสาธารณสุข ระดับชำนาญการพิเศษ</option>
+                            <option value="นักวิชาการสาธารณสุข ระดับชำนาญการ">นักวิชาการสาธารณสุข ระดับชำนาญการ</option>
+                        </select>
+                        <div class="text-xs text-slate-500 mt-1">🔹 ระบบอ้างอิงมาตรฐานตามไฟล์ที่แนบ (สอดคล้องความรู้ ทักษะ สมรรถนะ)</div>
+                    </div>
+
+                    <!-- ชื่อผู้เสนอ -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1"><i class="fas fa-signature"></i> ชื่อ-นามสกุล ผู้เสนอ</label>
+                        <input type="text" id="authorName" class="w-full border border-slate-300 rounded-xl px-4 py-2.5" value="นางสาวสมใจ หล้าประเสริฐ">
+                    </div>
+
+                    <!-- หน่วยงาน / จังหวัด -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1"><i class="fas fa-building"></i> หน่วยงาน (สังกัด)</label>
+                        <input type="text" id="organization" class="w-full border border-slate-300 rounded-xl px-4 py-2.5" value="องค์การบริหารส่วนจังหวัดนราธิวาส โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านบางนาค">
+                    </div>
+
+                    <!-- ระยะเวลา (ปี) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1"><i class="fas fa-calendar-alt"></i> ระยะเวลาดำเนินการตามแผน</label>
+                        <div class="flex gap-4 items-center">
+                            <select id="durationYear" class="border border-slate-300 rounded-xl px-4 py-2.5 bg-white">
+                                <option value="1">1 ปี (4 ไตรมาส)</option>
+                                <option value="2" selected>2 ปี (8 ไตรมาส)</option>
+                                <option value="3">3 ปี (แผนระยะกลาง)</option>
+                            </select>
+                            <span class="text-sm text-slate-500">📌 เหมาะกับรอบการประเมินฯ</span>
+                        </div>
+                    </div>
+
+                    <!-- จุดเน้นกลยุทธ์เพิ่มเติม (checkbox) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2"><i class="fas fa-chalkboard-user"></i> ประเด็นการขับเคลื่อน (เลือกได้มากกว่า 1 ข้อ)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การใช้เทคโนโลยีดิจิทัลและระบบ Telemedicine" checked> 
+                                <span>📱 Telemedicine / ดิจิทัล</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การเสริมสร้างบทบาท อสม. และแกนนำชุมชน" checked> 
+                                <span>🧑‍🤝‍🧑 อสม. / แกนนำชุมชน</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การพัฒนาศักยภาพบุคลากรและเครือข่ายสหวิชาชีพ"> 
+                                <span>📚 พัฒนาบุคลากรเครือข่าย</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การบูรณาการข้อมูลสุขภาพระดับปฐมภูมิ (Dashboard/HDC)" checked> 
+                                <span>📊 ระบบข้อมูล/ Dashboard</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การสร้างคู่มือ/แนวทางปฏิบัติแบบมีส่วนร่วม" checked> 
+                                <span>📖 คู่มือ/แนวทางชุมชน</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <input type="checkbox" class="focus-checkbox w-4 h-4 text-teal-600" value="การติดตามประเมินผลแบบมีส่วนร่วม (DE และ Real-time feedback)"> 
+                                <span>🔄 Developmental Evaluation</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" id="generatePromptBtn" class="w-full bg-gradient-to-r from-teal-700 to-cyan-700 hover:from-teal-800 hover:to-cyan-800 text-white font-semibold py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-3 text-lg">
+                            <i class="fas fa-magic"></i> สร้าง Prompt สำหรับ AI
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-6 text-xs text-slate-500 border-t pt-4 flex items-start gap-2">
+                    <i class="fas fa-paperclip mt-0.5"></i>
+                    <span><strong>เอกสารอ้างอิงที่ต้องแนบ</strong> (ตามคำสั่งใน prompt): <br> 
+                    📄 กรอบการเขียนวิสัยทัศน์ 9 ข้อ, 📄 ตัวอย่างเอกสารเสาวนีย์ (DE), 📄 ยุทธศาสตร์สุขภาพ จ.นราธิวาส 2566-2570, 📄 มาตรฐานตำแหน่งพยาบาล/นักวิชาการสาธารณสุข, 📄 แบบประเมินวิสัยทัศน์ + คำอธิบายคะแนน</span>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: PROMPT RESULT + COPY -->
+            <div class="bg-white rounded-2xl card-shadow p-6 lg:p-7 flex flex-col border border-white/50">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-terminal text-indigo-600 text-xl"></i>
+                        <h2 class="text-xl font-bold text-slate-800">📋 พร้อมใช้งาน Prompt</h2>
+                    </div>
+                    <div class="text-xs bg-indigo-50 px-3 py-1 rounded-full text-indigo-700">คัดลอกไปใช้กับ AI (ChatGPT/Claude/Gemini)</div>
+                </div>
+                <div class="relative">
+                    <textarea id="resultPrompt" rows="22" readonly class="w-full border border-slate-300 rounded-xl p-4 font-mono text-sm bg-slate-50 text-slate-800 leading-relaxed focus:outline-none focus:ring-1 focus:ring-teal-300"></textarea>
+                    <button id="copyPromptBtn" class="copy-btn absolute bottom-3 right-3 bg-teal-100 text-teal-800 hover:bg-teal-200 rounded-lg px-3 py-1.5 text-sm font-medium flex items-center gap-2 shadow-sm transition">
+                        <i class="far fa-copy"></i> คัดลอกข้อความ
+                    </button>
+                </div>
+                <div class="mt-4 bg-sky-50 rounded-xl p-4 text-sm text-slate-700 border-l-4 border-teal-500">
+                    <i class="fas fa-info-circle text-teal-600 mr-1"></i> <strong>วิธีใช้:</strong> 
+                    กด <kbd class="px-1 bg-gray-200 rounded">สร้าง Prompt</kbd> → คัดลอกข้อความ → วางในแชท AI (ChatGPT, Claude ฯลฯ) <br>
+                    ⚠️ <strong>สำคัญ:</strong> ต้องแนบไฟล์เอกสารอ้างอิงทั้ง 6 ชุด ไปพร้อมกัน (ตามที่ระบุใน prompt) เพื่อให้ AI ดำเนินการร่างเอกสารครบถ้วนตามกรอบ
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-slate-500 text-xs mt-10 border-t pt-6">
+            <i class="fas fa-heart text-rose-400"></i> Prompt Builder สำหรับพัฒนาวิสัยทัศน์สายงานสุขภาพ | อ้างอิงกรอบมาตรฐาน อบจ. และ ก.จ. <br>
+            รองรับการ deploy บน GitHub Pages — ปรับแต่งตามบริบทพื้นที่ได้
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันสร้าง prompt แบบไดนามิก ตาม template เดิม (ปรับปรุงให้เข้มข้นและอ้างอิงเอกสารครบ)
+        function buildPrompt() {
+            const title = document.getElementById('visionTitle').value.trim();
+            const position = document.getElementById('positionLevel').value;
+            const author = document.getElementById('authorName').value.trim();
+            const org = document.getElementById('organization').value.trim();
+            const durationRaw = document.getElementById('durationYear').value;
+            const durationText = (durationRaw === '1' ? '1 ปี (4 ไตรมาส)' : (durationRaw === '2' ? '2 ปี (8 ไตรมาส)' : '3 ปี (แผนระยะกลาง)'));
+            const durationYearNum = parseInt(durationRaw);
+            
+            // ดึง checkbox ที่ถูกเลือก
+            const selectedFocus = [];
+            document.querySelectorAll('#promptForm input[type="checkbox"]:checked').forEach(cb => {
+                selectedFocus.push(cb.value);
+            });
+            let focusText = '';
+            if (selectedFocus.length > 0) {
+                focusText = `- เน้นประเด็นขับเคลื่อน: ${selectedFocus.join(', ')}`;
+            } else {
+                focusText = `- (สามารถเพิ่มจุดเน้นตามบริบทได้)`;
+            }
+            
+            // แผนที่ระยะปีสำหรับการเขียน flow (แนะนำตาม template)
+            // สร้าง prompt ตาม format ที่สมบูรณ์ ครอบคลุมทั้ง 9 หัวข้อ + เงื่อนไขสอดคล้องเอกสาร
+            const promptTemplate = `คุณคือผู้เชี่ยวชาญด้านการพัฒนาระบบบริการสุขภาพปฐมภูมิ การจัดทำเอกสารวิสัยทัศน์เพื่อขอเลื่อนระดับตำแหน่ง (ระดับชำนาญการ/ชำนาญการพิเศษ) ขององค์กรปกครองส่วนท้องถิ่น โปรดร่างเอกสารข้อเสนอแนวคิด/วิธีการเพื่อพัฒนางาน (วิสัยทัศน์) ตามหัวข้อเรื่อง: **“${title}”** ตามกรอบรายละเอียดด้านล่าง โดยตำแหน่งที่ขอประเมินคือ **${position}** (อ้างอิงมาตรฐานกำหนดตำแหน่งที่แนบมาด้วย)  เสนอโดย ${author} ${org}
+
+⚠️ **ข้อบังคับและเอกสารอ้างอิงที่ต้องนำมาใช้ประกอบการร่าง (ต้องแนบไฟล์เหล่านี้ให้ AI):**
+1. กรอบการเขียนวิสัยทัศน์เพื่อพัฒนางาน (9 หัวข้อ ประกอบด้วย ๑.เรื่อง ๒.หลักการและเหตุผล ๓.บทวิเคราะห์/แนวความคิด/ข้อเสนอ (ต้องมีทฤษฎี การวิเคราะห์ SWOT + TOWS Matrix หรือ Problem tree) ๔.ข้อเสนอ ๕.รายละเอียดการดำเนินการพัฒนางาน ๖.ผลที่คาดว่าจะเกิดขึ้น ๗.ตัวชี้วัดความสำเร็จ (เชิงปริมาณ+คุณภาพ) ๘.ระยะเวลาดำเนินการ ๙.แนวทางติดตามประเมินผล)
+2. ตัวอย่างเอกสารข้อเสนอวิสัยทัศน์ของเสาวนีย์ (DE ในการป้องกันการตั้งครรภ์วัยรุ่น) — ใช้เป็นแนวทางโครงสร้าง, การแสดง TOWS Matrix, Flow chart และตารางกิจกรรม
+3. ยุทธศาสตร์และกลยุทธ์การพัฒนาด้านสุขภาพ จังหวัดนราธิวาส (พ.ศ.2566-2570) → ต้องสอดคล้องกับยุทธศาสตร์ที่ 2 (ควบคุมป้องกันโรคไม่ติดต่อ เบาหวาน) และยุทธศาสตร์ที่ 3 (พัฒนาระบบบริการสุขภาพปฐมภูมิ ๔ มิติ)
+4. มาตรฐานกำหนดตำแหน่ง ${position} (ไฟล์แนบ) — ต้องแสดงให้เห็นว่าแนวคิดพัฒนางานสอดคล้องกับความรู้ ทักษะ สมรรถนะตามระดับตำแหน่ง เช่น การคิดวิเคราะห์เชิงระบบ การบริหารโครงการ การให้คำปรึกษา การถ่ายทอดความรู้ การวิจัยพัฒนาคุณภาพ
+5. แบบประเมินแนวคิด/วิธีการฯ (วิสัยทัศน์) และเกณฑ์การให้คะแนน — มุ่งให้ได้คะแนนสูงในด้านมุมมองอนาคต, สาระครบถ้วน, แผนปฏิบัติชัดเจน, แสดงความรู้ความเชี่ยวชาญ
+6. มาตรฐานกำหนดตำแหน่งนักวิชาการสาธารณสุข (ถ้าตำแหน่งเกี่ยวข้อง) — ให้เชื่อมโยงสมรรถนะการควบคุมโรค อนามัยสิ่งแวดล้อม และเครือข่ายชุมชน
+
+🎯 **รายละเอียดเพิ่มเติมที่กำหนด:**
+- ระยะเวลาของวิสัยทัศน์: ${durationText} (รวมแผนปฏิบัติการแบบ Gantt หรือตารางไตรมาส)
+- ${focusText}
+- ต้องสอดคล้องกับบริบทพื้นที่จังหวัดนราธิวาส (สามจังหวัดชายแดนใต้) และบริบทของโรงพยาบาลส่งเสริมสุขภาพตำบล/องค์กรปกครองส่วนท้องถิ่น
+- เนื้อหาต้องเป็นรูปธรรม สามารถปฏิบัติได้จริง มีตัวชี้วัดที่ตรวจสอบได้ และสามารถนำไปสู่การประเมินผลสัมฤทธิ์ในรอบอนาคต
+
+📌 **โครงสร้างที่ต้องได้ในเอกสารที่ AI จะสร้าง** (แสดงเป็นภาษาไทย ครบ 9 ข้อตามกรอบ):
+๑. เรื่อง: [ชื่อเรื่อง]
+๒. หลักการและเหตุผล: อธิบายสถานการณ์โรคเบาหวานในระดับประเทศ/พื้นที่ เหตุผลความจำเป็น การมีส่วนร่วมของชุมชน ความเชื่อมโยงยุทธศาสตร์
+๓. บทวิเคราะห์/แนวความคิด/ข้อเสนอ:
+    - ทฤษฎี/แนวคิดที่เกี่ยวข้อง (Chronic Care Model, Community Participation, DE)
+    - การวิเคราะห์สภาพแวดล้อม (SWOT) ของระบบคลินิกเบาหวานในพื้นที่ โดยแสดงตารางปัจจัยภายใน/ภายนอก
+    - TOWS Matrix (อย่างน้อย 4 กลยุทธ์: SO, WO, ST, WT) ตามตัวอย่างของเสาวนีย์
+    - สรุปแนวความคิดหลัก (ยืดหยุ่น ต่อเนื่อง และชุมชนเป็นเจ้าของ)
+๔. ข้อเสนอ: มาตรการ/แนวทางที่ชัดเจน อาทิ การพัฒนาแกนนำ อสม. คลินิกเบาหวานเคลื่อนที่, แพลตฟอร์มติดตาม, การพัฒนาบุคลากร
+๕. รายละเอียดการดำเนินงาน: Flow Chart แสดงขั้นตอน (5-7 ขั้นตอน) และตารางกิจกรรมเชื่อมโยงผู้รับผิดชอบ ระยะเวลา เอกสาร/หลักฐาน พร้อมระบุว่ากิจกรรมใดสอดคล้องกับความรู้/ทักษะ/สมรรถนะตามมาตรฐานตำแหน่ง (เช่น ทักษะการบริหารโครงการ สมรรถนะการคิดวิเคราะห์ การนิเทศ)
+๖. ผลที่คาดว่าจะเกิดขึ้น: ระดับบุคคล/ชุมชน/นโยบาย (เชิงปริมาณ เช่น HbA1c ลดลง, อัตราแทรกซ้อนลด; เชิงคุณภาพ เช่น ความพึงพอใจ, ความเข้มแข็งเครือข่าย)
+๗. ตัวชี้วัดความสำเร็จ: ระบุเป็นข้อ ๆ พร้อมค่าเป้าหมาย (เช่น ร้อยละ 70 ของผู้ป่วยเบาหวานควบคุมระดับน้ำตาลได้ดี, จำนวนคลินิกมีส่วนร่วม, จำนวน อสม.ผ่านการอบรม)
+๘. ระยะเวลาดำเนินการ: ตาราง Gantt หรือรายไตรมาส ครอบคลุม ${durationYearNum} ปี
+๙. แนวทางติดตามประเมินผล: ระบุวิธีการเก็บข้อมูล, เครื่องมือ, ความถี่ และการนำผลไปปรับปรุง (สะท้อนแนวทาง DE)
+
+💡 **หมายเหตุการเขียน:** ใช้ภาษาราชการ กระชับ มีการอ้างอิงกฎหมาย/นโยบายที่เกี่ยวข้อง เช่น พ.ร.บ. สุขภาพแห่งชาติ, แผนพัฒนาสุขภาพจังหวัด ฯลฯ ให้สอดแทรกหลักฐานเชิงประจักษ์ ตัวอย่างผลงานวิจัยที่เกี่ยวข้องกับเบาหวานและการมีส่วนร่วมของชุมชน
+
+👉 **งานของคุณ:** สร้างเอกสารที่สมบูรณ์ครบถ้วนตามหัวข้อ 1-9 พร้อมแสดงตาราง TOWS Matrix, แผนภาพ Flow Chart และตารางระยะเวลาแบบไตรมาส ให้เหมาะกับระดับ ${position} และสอดคล้องกับเป้าหมายการพัฒนาที่ยั่งยืนขององค์กรปกครองส่วนท้องถิ่น`;
+
+            return promptTemplate;
+        }
+        
+        // อัปเดต textarea และเก็บ initial prompt ครั้งแรก
+        const resultTextarea = document.getElementById('resultPrompt');
+        const generateBtn = document.getElementById('generatePromptBtn');
+        const copyBtn = document.getElementById('copyPromptBtn');
+        
+        function updatePromptDisplay() {
+            const newPrompt = buildPrompt();
+            resultTextarea.value = newPrompt;
+        }
+        
+        // เมื่อโหลดหน้าและเมื่อคลิกปุ่ม
+        generateBtn.addEventListener('click', () => {
+            updatePromptDisplay();
+            // เอฟเฟคแจ้งเตือน
+            const btn = generateBtn;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> สร้างสำเร็จ!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 1500);
+        });
+        
+        // คัดลอกข้อความ
+        copyBtn.addEventListener('click', async () => {
+            const text = resultTextarea.value;
+            if (!text) {
+                alert('ยังไม่มีข้อความให้คัดลอก กรุณากด "สร้าง Prompt" ก่อน');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(text);
+                const originalCopyHtml = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> คัดลอกแล้ว!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalCopyHtml;
+                }, 2000);
+            } catch (err) {
+                alert('ไม่สามารถคัดลอกได้อัตโนมัติ, กรุณาคัดลอกเอง');
+            }
+        });
+        
+        // ตั้งค่าเริ่มต้นเมื่อโหลดหน้า
+        updatePromptDisplay();
+        
+        // ตรวจจับ checkbox และ input ที่เปลี่ยน => อัปเดตแบบ real-time (optional)
+        const allInputs = document.querySelectorAll('#promptForm input, #promptForm select');
+        allInputs.forEach(el => {
+            el.addEventListener('change', updatePromptDisplay);
+            if (el.type === 'text') el.addEventListener('input', updatePromptDisplay);
+        });
+        // สำหรับ checkbox group อัปเดตเมื่อคลิก
+        document.querySelectorAll('#promptForm input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', updatePromptDisplay);
+        });
+    </script>
+</body>
+</html>

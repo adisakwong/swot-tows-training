@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Prompt Builder — อบจ.นราธิวาส</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #2ea043;
+    --accent2: #388bfd;
+    --accent3: #f78166;
+    --gold: #d4a017;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --radius: 8px;
+    --font-body: 'Sarabun', sans-serif;
+    --font-serif: 'Noto Serif Thai', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: linear-gradient(135deg, #0d2137 0%, #0d1117 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-badge {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), #a07010);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  header h1 {
+    font-family: var(--font-serif);
+    font-size: 18px; font-weight: 700;
+    color: var(--text);
+  }
+  header p { font-size: 12px; color: var(--text-muted); }
+  .header-right {
+    margin-left: auto;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .badge {
+    background: rgba(46,160,67,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(46,160,67,0.3);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+
+  /* ---- LAYOUT ---- */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: calc(100vh - 84px);
+  }
+
+  /* ---- SIDEBAR ---- */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 20px;
+    overflow-y: auto;
+    height: calc(100vh - 84px);
+    position: sticky;
+    top: 84px;
+  }
+  .sidebar-section { margin-bottom: 28px; }
+  .sidebar-title {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar-title::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+
+  .field-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  label span { color: var(--accent3); }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 9px 12px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(56,139,253,0.1);
+  }
+  select option { background: var(--surface2); }
+  textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+
+  .tag-group {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tag:hover { border-color: var(--accent2); color: var(--accent2); }
+  .tag.active {
+    background: rgba(56,139,253,0.15);
+    border-color: var(--accent2);
+    color: var(--accent2);
+    font-weight: 600;
+  }
+  .tag.green.active {
+    background: rgba(46,160,67,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---- MAIN AREA ---- */
+  .main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Step Nav */
+  .step-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .step-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .step-item:hover { background: var(--surface2); color: var(--text); }
+  .step-item.active {
+    background: rgba(56,139,253,0.12);
+    color: var(--accent2);
+    font-weight: 600;
+  }
+  .step-item.done {
+    color: var(--accent);
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-item.active .step-num { background: var(--accent2); color: #fff; }
+  .step-item.done .step-num { background: var(--accent); color: #fff; }
+  .step-arrow { color: var(--text-dim); font-size: 14px; }
+
+  /* Content Area */
+  .content-area {
+    padding: 32px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .step-panel { display: none; }
+  .step-panel.active { display: block; animation: fadeSlide 0.3s ease; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    margin-bottom: 28px;
+  }
+  .panel-header h2 {
+    font-family: var(--font-serif);
+    font-size: 22px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .panel-header p { color: var(--text-muted); font-size: 14px; }
+
+  /* Prompt Preview */
+  .prompt-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .prompt-toolbar {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .prompt-toolbar span {
+    font-size: 13px; font-weight: 600; color: var(--text-muted);
+    flex: 1;
+  }
+  .btn {
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #3fb950; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn-accent {
+    background: rgba(56,139,253,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(56,139,253,0.3);
+  }
+  .btn-accent:hover { background: rgba(56,139,253,0.25); }
+
+  .prompt-output {
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 200px;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+  .prompt-output .section-tag {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .prompt-output .highlight {
+    color: var(--accent2);
+  }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 28px; font-weight: 700;
+    font-family: var(--font-serif);
+  }
+  .stat-card .lbl { font-size: 12px; color: var(--text-muted); }
+  .stat-card.green .num { color: var(--accent); }
+  .stat-card.blue .num { color: var(--accent2); }
+  .stat-card.gold .num { color: var(--gold); }
+
+  /* Info boxes */
+  .info-box {
+    background: rgba(56,139,253,0.06);
+    border: 1px solid rgba(56,139,253,0.2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex; gap: 10px;
+    align-items: flex-start;
+  }
+  .info-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .warn-box {
+    background: rgba(247,129,102,0.06);
+    border-color: rgba(247,129,102,0.2);
+  }
+  .warn-box .icon { color: var(--accent3); }
+
+  /* Criteria grid */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .criteria-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .criteria-card:hover {
+    border-color: var(--accent2);
+    background: rgba(56,139,253,0.05);
+  }
+  .criteria-card.selected {
+    border-color: var(--accent);
+    background: rgba(46,160,67,0.06);
+  }
+  .criteria-card .score {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 11px; font-weight: 700;
+    color: var(--gold);
+    background: rgba(212,160,23,0.12);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .criteria-card h4 {
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .criteria-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Section fields */
+  .sections-list { display: flex; flex-direction: column; gap: 16px; }
+  .section-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 12px 16px;
+    background: var(--surface2);
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover { background: rgba(255,255,255,0.03); }
+  .section-num {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: rgba(56,139,253,0.15);
+    color: var(--accent2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .section-header h3 { font-size: 14px; flex: 1; }
+  .section-toggle { color: var(--text-dim); transition: transform 0.2s; }
+  .section-item.open .section-toggle { transform: rotate(180deg); }
+  .section-body {
+    display: none;
+    padding: 16px;
+  }
+  .section-item.open .section-body { display: block; }
+
+  /* Final step */
+  .final-prompt {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #b9d0e8;
+    overflow-y: auto;
+    max-height: 600px;
+  }
+  .final-prompt .k { color: #ff7b72; }
+  .final-prompt .v { color: #79c0ff; }
+  .final-prompt .s { color: #a5d6ff; }
+  .final-prompt .c { color: #8b949e; }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+  }
+  .copy-toast.show {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* Nav Buttons */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 0.4s ease;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: static; }
+    header { padding: 16px 20px; }
+    .content-area { padding: 20px; }
+    .step-nav { overflow-x: auto; padding: 12px 16px; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">📋</div>
+  <div>
+    <h1>Vision Prompt Builder</h1>
+    <p>สร้าง Prompt วิสัยทัศน์ — อบจ.นราธิวาส | Real-Time Format Constraints</p>
+  </div>
+  <div class="header-right">
+    <span class="badge">✦ RTFC Mode</span>
+  </div>
+</header>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill" style="width:20%"></div>
+</div>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">ข้อมูลผู้ขอประเมิน</div>
+
+      <div class="field-group">
+        <label>ชื่อ-สกุล <span>*</span></label>
+        <input type="text" id="s_name" placeholder="เช่น นางสาวสมหญิง ใจดี" oninput="updatePrompt()">
+      </div>
+
+      <div class="field-group">
+        <label>ตำแหน่งปัจจุบัน <span>*</span></label>
+        <select id="s_position" onchange="updatePosition()">
+          <option value="">-- เลือกตำแหน่ง --</option>
+          <option value="พยาบาลวิชาชีพ ชำนาญการ">พยาบาลวิชาชีพ ชำนาญการ</option>
+          <option value="พยาบาลวิชาชีพ ชำนาญการพิเศษ">พยาบาลวิชาชีพ ชำนาญการพิเศษ</option>
+          <option value="นักวิชาการสาธารณสุข ชำนาญการ">นักวิชาการสาธารณสุข ชำนาญการ</option>
+          <option value="นักวิชาการสาธารณสุข ชำนาญการพิเศษ">นักวิชาการสาธารณสุข ชำนาญการพิเศษ</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>ตำแหน่งที่ขอเลื่อน <span>*</span></label>
+        <select id="s_target" onchange="updatePrompt()">
+          <option value="">-- เลือกระดับ --</option>
+          <option value="ชำนาญการพิเศษ">ชำนาญการพิเศษ</option>
+          <option value="เชี่ยวชาญ">เชี่ยวชาญ</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>หน่วยงาน</label>
+        <input type="text" id="s_unit" placeholder="เช่น รพ.สต.บ้านบือเระ อ.บาเจาะ" oninput="updatePrompt()">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">ประเด็นหลัก</div>
+
+      <div class="field-group">
+        <label>หัวข้อวิสัยทัศน์</label>
+        <input type="text" id="s_topic" placeholder="เช่น การพัฒนาระบบบริการปฐมภูมิ" oninput="updatePrompt()">
+      </div>
+
+      <div class="field-group">
+        <label>ยุทธศาสตร์ที่สอดคล้อง</label>
+        <div class="tag-group" id="strategyTags">
+          <div class="tag" onclick="toggleTag(this,'strategy')">สาธารณสุขมูลฐาน</div>
+          <div class="tag" onclick="toggleTag(this,'strategy')">ควบคุมป้องกันโรค</div>
+          <div class="tag" onclick="toggleTag(this,'strategy')">บริการปฐมภูมิ</div>
+          <div class="tag" onclick="toggleTag(this,'strategy')">แพทย์แผนไทย</div>
+          <div class="tag" onclick="toggleTag(this,'strategy')">ฟื้นฟูสมรรถภาพ</div>
+          <div class="tag" onclick="toggleTag(this,'strategy')">แพทย์ฉุกเฉิน</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>กลุ่มเป้าหมาย</label>
+        <div class="tag-group" id="targetTags">
+          <div class="tag" onclick="toggleTag(this,'target')">วัยรุ่น</div>
+          <div class="tag" onclick="toggleTag(this,'target')">มารดา-ทารก</div>
+          <div class="tag" onclick="toggleTag(this,'target')">ผู้สูงอายุ</div>
+          <div class="tag" onclick="toggleTag(this,'target')">ผู้ป่วยโรคเรื้อรัง</div>
+          <div class="tag" onclick="toggleTag(this,'target')">เด็ก 0-5 ปี</div>
+          <div class="tag" onclick="toggleTag(this,'target')">ชุมชน</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">ตัวเลือก Prompt</div>
+      <div class="field-group">
+        <label>ภาษาผลลัพธ์</label>
+        <select id="s_lang" onchange="updatePrompt()">
+          <option value="th">ภาษาไทย</option>
+          <option value="en">English</option>
+          <option value="both">ทั้งสองภาษา</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>ความละเอียด</label>
+        <select id="s_detail" onchange="updatePrompt()">
+          <option value="full">เต็มรูปแบบ (9 หัวข้อ)</option>
+          <option value="summary">สรุป (4 หัวข้อหลัก)</option>
+          <option value="outline">โครงร่าง</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Step Nav -->
+    <nav class="step-nav">
+      <div class="step-item active" id="nav-1" onclick="goStep(1)">
+        <div class="step-num">1</div><span>บริบท</span>
+      </div>
+      <span class="step-arrow">›</span>
+      <div class="step-item" id="nav-2" onclick="goStep(2)">
+        <div class="step-num">2</div><span>เกณฑ์ประเมิน</span>
+      </div>
+      <span class="step-arrow">›</span>
+      <div class="step-item" id="nav-3" onclick="goStep(3)">
+        <div class="step-num">3</div><span>โครงสร้าง</span>
+      </div>
+      <span class="step-arrow">›</span>
+      <div class="step-item" id="nav-4" onclick="goStep(4)">
+        <div class="step-num">4</div><span>Prompt สำเร็จ</span>
+      </div>
+    </nav>
+
+    <div class="content-area">
+
+      <!-- STEP 1: Context -->
+      <div class="step-panel active" id="step-1">
+        <div class="panel-header">
+          <h2>🎯 กำหนดบริบทและข้อมูลพื้นฐาน</h2>
+          <p>กรอกข้อมูลในแถบซ้าย แล้วดูตัวอย่าง Prompt ที่สร้างขึ้นแบบ Real-Time ด้านล่าง</p>
+        </div>
+
+        <div class="info-box">
+          <span class="icon">📌</span>
+          <div>
+            <strong>RTFC (Real-Time Format Constraints)</strong> — Prompt ถูกสร้างตามมาตรฐาน กรอบการเขียนวิสัยทัศน์ของ อบจ.นราธิวาส, มาตรฐานกำหนดตำแหน่ง และยุทธศาสตร์สุขภาพจังหวัด พ.ศ.2566-2570 โดยอัตโนมัติ
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card green">
+            <div class="num" id="stat-sections">9</div>
+            <div class="lbl">หัวข้อในวิสัยทัศน์</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="num" id="stat-score">100</div>
+            <div class="lbl">คะแนนเต็ม</div>
+          </div>
+          <div class="stat-card gold">
+            <div class="num" id="stat-strategies">6</div>
+            <div class="lbl">ยุทธศาสตร์จังหวัด</div>
+          </div>
+        </div>
+
+        <div class="prompt-container">
+          <div class="prompt-toolbar">
+            <span>📄 Preview Prompt — อัพเดตอัตโนมัติ</span>
+            <button class="btn btn-accent" onclick="copyPrompt()">⧉ คัดลอก</button>
+            <button class="btn btn-secondary" onclick="goStep(2)">ถัดไป →</button>
+          </div>
+          <div class="prompt-output" id="promptPreview">
+            <em style="color: var(--text-dim)">← กรอกข้อมูลในแถบซ้ายเพื่อสร้าง Prompt อัตโนมัติ</em>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <div></div>
+          <button class="btn btn-primary" onclick="goStep(2)">ขั้นตอนถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Evaluation Criteria -->
+      <div class="step-panel" id="step-2">
+        <div class="panel-header">
+          <h2>📊 เกณฑ์การประเมินวิสัยทัศน์</h2>
+          <p>ตามแบบประเมินแนวคิด/วิธีการเพื่อพัฒนางาน — คะแนนเต็ม 100 คะแนน</p>
+        </div>
+
+        <div class="info-box warn-box">
+          <span class="icon">⚠️</span>
+          <div>Prompt ที่สร้างจะมีคำแนะนำให้ AI เขียนเนื้อหาที่ผ่านเกณฑ์ทั้ง 4 ด้านนี้ เพื่อให้ได้คะแนนสูงสุด</div>
+        </div>
+
+        <div class="criteria-grid">
+          <div class="criteria-card selected" id="crit-1" onclick="toggleCrit(1)">
+            <div class="score">25 คะแนน</div>
+            <h4>🔭 มุมมองแห่งอนาคต</h4>
+            <p>สอดคล้องกับสภาพแวดล้อมทางเศรษฐกิจ สังคม วัฒนธรรม และค่านิยมขององค์กร</p>
+          </div>
+          <div class="criteria-card selected" id="crit-2" onclick="toggleCrit(2)">
+            <div class="score">25 คะแนน</div>
+            <h4>📝 สาระครบถ้วนชัดเจน</h4>
+            <p>สะท้อนจุดหมายปลายทางและทิศทางที่จะก้าวไปในอนาคต เข้าใจง่าย</p>
+          </div>
+          <div class="criteria-card selected" id="crit-3" onclick="toggleCrit(3)">
+            <div class="score">20 คะแนน</div>
+            <h4>🗺️ แผนปฏิบัติชัดเจน</h4>
+            <p>แสดงวิธีการที่มุ่งสู่จุดหมาย และเมื่อปฏิบัติตามแล้วจะให้ผลคุ้มค่า</p>
+          </div>
+          <div class="criteria-card selected" id="crit-4" onclick="toggleCrit(4)">
+            <div class="score">30 คะแนน</div>
+            <h4>💡 แสดงความรู้-ทักษะ</h4>
+            <p>ตามมาตรฐานกำหนดตำแหน่งในระดับที่จะแต่งตั้ง เข้าใจระบบงานทั้งกว้างและลึก</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <span class="icon">ℹ️</span>
+          <div>
+            <strong>หมายเหตุ:</strong> เกณฑ์ที่เลือก (สีเขียว) จะถูกใส่เป็น constraint ใน Prompt เพื่อให้ AI เน้นเนื้อหาในส่วนนั้นเป็นพิเศษ
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>ระบุจุดเด่นพิเศษที่ต้องการเน้น (ถ้ามี)</label>
+          <textarea id="s_emphasis" placeholder="เช่น ต้องการเน้นการใช้ Developmental Evaluation (DE), การมีส่วนร่วมของชุมชน, การบูรณาการภาคีเครือข่าย..." oninput="updatePrompt()"></textarea>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="goStep(1)">← ย้อนกลับ</button>
+          <button class="btn btn-primary" onclick="goStep(3)">ขั้นตอนถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Structure -->
+      <div class="step-panel" id="step-3">
+        <div class="panel-header">
+          <h2>🏗️ โครงสร้างเอกสารวิสัยทัศน์</h2>
+          <p>กำหนดเนื้อหาสำหรับแต่ละหัวข้อตามกรอบ อบจ.นราธิวาส</p>
+        </div>
+
+        <div class="sections-list">
+
+          <div class="section-item open" id="sec-1">
+            <div class="section-header" onclick="toggleSection('sec-1')">
+              <div class="section-num">1</div>
+              <h3>หลักการและเหตุผล</h3>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <div class="field-group">
+                <label>ปัญหา/สถานการณ์ปัจจุบัน</label>
+                <textarea id="f_rationale" placeholder="อธิบายสภาพปัญหาในพื้นที่ เช่น อัตราการตั้งครรภ์ในวัยรุ่น, โรคไม่ติดต่อเรื้อรัง, ข้อมูลสถิติในพื้นที่..." rows="4" oninput="updatePrompt()"></textarea>
+              </div>
+              <div class="info-box" style="margin:0">
+                <span class="icon">💡</span>
+                <div style="font-size:12px">ควรอ้างอิงข้อมูลจากพื้นที่จริง เช่น อัตรา, จำนวนประชากรกลุ่มเสี่ยง, ข้อมูลจาก JHCIS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-item" id="sec-2">
+            <div class="section-header" onclick="toggleSection('sec-2')">
+              <div class="section-num">2</div>
+              <h3>บทวิเคราะห์ / แนวความคิด</h3>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <div class="field-group">
+                <label>วิธีการวิเคราะห์ที่ต้องการใช้</label>
+                <div class="tag-group" id="analysisTags">
+                  <div class="tag" onclick="toggleTag(this,'analysis')">SWOT Analysis</div>
+                  <div class="tag" onclick="toggleTag(this,'analysis')">TOWS Matrix</div>
+                  <div class="tag" onclick="toggleTag(this,'analysis')">LOGFRAME</div>
+                  <div class="tag" onclick="toggleTag(this,'analysis')">Problem Tree</div>
+                  <div class="tag" onclick="toggleTag(this,'analysis')">Objective Tree</div>
+                  <div class="tag" onclick="toggleTag(this,'analysis')">Flow Chart</div>
+                </div>
+              </div>
+              <div class="field-group" style="margin-top:12px">
+                <label>แนวคิดหลักที่ต้องการนำเสนอ</label>
+                <input type="text" id="f_concept" placeholder="เช่น Developmental Evaluation, Community Participation, Health Promotion..." oninput="updatePrompt()">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-item" id="sec-3">
+            <div class="section-header" onclick="toggleSection('sec-3')">
+              <div class="section-num">3</div>
+              <h3>ข้อเสนอ / แนวทางพัฒนา</h3>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <div class="field-group">
+                <label>กิจกรรม/โครงการที่จะดำเนินการ</label>
+                <textarea id="f_proposal" placeholder="ระบุกิจกรรมสำคัญ เช่น จัดอบรม, สร้างเครือข่าย, พัฒนาระบบข้อมูล, จัดทำแนวปฏิบัติ..." rows="3" oninput="updatePrompt()"></textarea>
+              </div>
+              <div class="field-group">
+                <label>ภาคีเครือข่ายที่เกี่ยวข้อง</label>
+                <div class="tag-group" id="networkTags">
+                  <div class="tag" onclick="toggleTag(this,'network')">โรงเรียน</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">อสม.</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">ท้องถิ่น</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">ครอบครัว</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">ชุมชน/มัสยิด</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">โรงพยาบาล</div>
+                  <div class="tag" onclick="toggleTag(this,'network')">สาธารณสุขอำเภอ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-item" id="sec-4">
+            <div class="section-header" onclick="toggleSection('sec-4')">
+              <div class="section-num">4–9</div>
+              <h3>รายละเอียด ผลลัพธ์ ตัวชี้วัด ระยะเวลา</h3>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <div class="field-group">
+                <label>ระยะเวลาดำเนินการ</label>
+                <select id="f_duration" onchange="updatePrompt()">
+                  <option value="1 ปี (4 ไตรมาส)">1 ปี (4 ไตรมาส)</option>
+                  <option value="2 ปี">2 ปี</option>
+                  <option value="3 ปี">3 ปี</option>
+                  <option value="ปีงบประมาณ 2568-2570">ปีงบประมาณ 2568-2570</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>ตัวชี้วัดหลักที่ต้องการ</label>
+                <textarea id="f_kpi" placeholder="เช่น อัตราลดลงของโรค X, จำนวนประชาชนที่เข้าถึงบริการ, ร้อยละการเปลี่ยนแปลงพฤติกรรม..." rows="3" oninput="updatePrompt()"></textarea>
+              </div>
+              <div class="field-group">
+                <label>ผลที่คาดว่าจะได้รับ</label>
+                <textarea id="f_outcome" placeholder="ระบุผลลัพธ์เชิงปริมาณและคุณภาพที่คาดหวัง..." rows="3" oninput="updatePrompt()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="goStep(2)">← ย้อนกลับ</button>
+          <button class="btn btn-primary" onclick="goStep(4)">สร้าง Prompt →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Final Prompt -->
+      <div class="step-panel" id="step-4">
+        <div class="panel-header">
+          <h2>✅ Prompt วิสัยทัศน์พร้อมใช้งาน</h2>
+          <p>คัดลอก Prompt นี้ไปใช้กับ Claude หรือ AI อื่นๆ เพื่อสร้างเอกสารวิสัยทัศน์ที่สมบูรณ์</p>
+        </div>
+
+        <div class="prompt-container" style="margin-bottom:20px">
+          <div class="prompt-toolbar">
+            <span>🚀 Final RTFC Prompt</span>
+            <button class="btn btn-secondary" onclick="downloadPrompt()">⬇ ดาวน์โหลด .txt</button>
+            <button class="btn btn-primary" onclick="copyFinalPrompt()">⧉ คัดลอก Prompt</button>
+          </div>
+          <div id="finalPromptOutput" class="final-prompt">กำลังสร้าง Prompt...</div>
+        </div>
+
+        <div class="info-box">
+          <span class="icon">🚀</span>
+          <div>
+            <strong>วิธีใช้งาน:</strong> คัดลอก Prompt ด้านบนแล้ววางใน Claude.ai, ChatGPT หรือ AI อื่นๆ 
+            AI จะสร้างเอกสารวิสัยทัศน์ที่สอดคล้องกับมาตรฐาน อบจ.นราธิวาส โดยอัตโนมัติ
+          </div>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em">📋 สรุปข้อมูลที่กรอก</div>
+          <div id="summaryOutput" style="font-size:13px;line-height:2;color:var(--text-muted)"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="goStep(3)">← แก้ไขข้อมูล</button>
+          <button class="btn btn-accent" onclick="resetAll()">🔄 เริ่มใหม่</button>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </main>
+
+</div><!-- /app-layout -->
+
+<div class="copy-toast" id="copyToast">✓ คัดลอกแล้ว!</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+
+// ---- Navigation ----
+function goStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-item').forEach(i => i.classList.remove('active'));
+
+  document.getElementById('step-' + n).classList.add('active');
+  document.getElementById('nav-' + n).classList.add('active');
+
+  for (let i = 1; i < n; i++) {
+    document.getElementById('nav-' + i).classList.add('done');
+  }
+
+  currentStep = n;
+  document.getElementById('progressFill').style.width = ((n / totalSteps) * 100) + '%';
+
+  if (n === 4) buildFinalPrompt();
+  updateStats();
+}
+
+// ---- Toggle Section ----
+function toggleSection(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ---- Toggle Tag ----
+function toggleTag(el, group) {
+  el.classList.toggle('active');
+  if (group === 'strategy' || group === 'target') el.classList.toggle('green', el.classList.contains('active'));
+  updatePrompt();
+}
+
+// ---- Toggle Criteria ----
+function toggleCrit(n) {
+  document.getElementById('crit-' + n).classList.toggle('selected');
+  updatePrompt();
+}
+
+// ---- Get selected tags ----
+function getActiveTags(groupId) {
+  const tags = document.querySelectorAll(`#${groupId} .tag.active`);
+  return Array.from(tags).map(t => t.textContent.trim());
+}
+
+// ---- Stats ----
+function updateStats() {
+  const detail = document.getElementById('s_detail')?.value;
+  const sections = detail === 'summary' ? 4 : detail === 'outline' ? 6 : 9;
+  document.getElementById('stat-sections').textContent = sections;
+}
+
+// ---- Build Preview Prompt ----
+function updatePrompt() {
+  const name = document.getElementById('s_name')?.value || '';
+  const pos = document.getElementById('s_position')?.value || '';
+  const target = document.getElementById('s_target')?.value || '';
+  const unit = document.getElementById('s_unit')?.value || '';
+  const topic = document.getElementById('s_topic')?.value || '';
+  const lang = document.getElementById('s_lang')?.value || 'th';
+  const detail = document.getElementById('s_detail')?.value || 'full';
+  const emphasis = document.getElementById('s_emphasis')?.value || '';
+
+  const strategies = getActiveTags('strategyTags');
+  const targets = getActiveTags('targetTags');
+
+  const criteria = [];
+  if (document.getElementById('crit-1')?.classList.contains('selected')) criteria.push('มุมมองแห่งอนาคต (25 คะแนน)');
+  if (document.getElementById('crit-2')?.classList.contains('selected')) criteria.push('สาระครบถ้วนชัดเจน (25 คะแนน)');
+  if (document.getElementById('crit-3')?.classList.contains('selected')) criteria.push('แผนปฏิบัติชัดเจน (20 คะแนน)');
+  if (document.getElementById('crit-4')?.classList.contains('selected')) criteria.push('แสดงความรู้-ทักษะตามมาตรฐานตำแหน่ง (30 คะแนน)');
+
+  if (!name && !pos && !topic) {
+    document.getElementById('promptPreview').innerHTML = '<em style="color:var(--text-dim)">← กรอกข้อมูลในแถบซ้ายเพื่อสร้าง Prompt อัตโนมัติ</em>';
+    return;
+  }
+
+  const langInstruction = lang === 'en' ? 'Write in English.' : lang === 'both' ? 'Write in both Thai and English.' : 'เขียนเป็นภาษาไทย';
+  const detailInstruction = detail === 'outline' ? 'สร้างเฉพาะโครงร่าง (outline) ไม่ต้องอธิบายละเอียด' :
+    detail === 'summary' ? 'สร้างเฉพาะ 4 หัวข้อหลัก: เหตุผล, แนวคิด, ข้อเสนอ, และตัวชี้วัด' :
+    'สร้างครบทั้ง 9 หัวข้อ ตามกรอบ อบจ.นราธิวาส';
+
+  let preview = `คุณคือผู้เชี่ยวชาญด้านการเขียนเอกสารวิสัยทัศน์เพื่อพัฒนางาน สำหรับองค์กรปกครองส่วนท้องถิ่น
+
+【ข้อมูลผู้ขอประเมิน】
+${name ? `- ชื่อ: ${name}` : ''}${pos ? `\n- ตำแหน่งปัจจุบัน: ${pos}` : ''}${target ? `\n- ขอเลื่อนสู่ระดับ: ${target}` : ''}${unit ? `\n- หน่วยงาน: ${unit}` : ''}
+
+【หัวข้อวิสัยทัศน์】
+${topic || '(ยังไม่ได้กำหนด)'}
+${strategies.length ? `\nยุทธศาสตร์ที่สอดคล้อง: ${strategies.join(', ')}` : ''}
+${targets.length ? `กลุ่มเป้าหมาย: ${targets.join(', ')}` : ''}
+
+【เกณฑ์ที่ต้องผ่าน】
+${criteria.length ? criteria.map(c => `✓ ${c}`).join('\n') : 'ทุกเกณฑ์'}
+
+【รูปแบบ】${langInstruction} | ${detailInstruction}
+${emphasis ? `\n【เน้นพิเศษ】${emphasis}` : ''}`;
+
+  document.getElementById('promptPreview').textContent = preview;
+  updateStats();
+}
+
+// ---- Update position-specific fields ----
+function updatePosition() {
+  updatePrompt();
+}
+
+// ---- Build Final Prompt ----
+function buildFinalPrompt() {
+  const name = document.getElementById('s_name')?.value || '(ยังไม่ระบุ)';
+  const pos = document.getElementById('s_position')?.value || '(ยังไม่ระบุ)';
+  const target = document.getElementById('s_target')?.value || '(ยังไม่ระบุ)';
+  const unit = document.getElementById('s_unit')?.value || '(ยังไม่ระบุ)';
+  const topic = document.getElementById('s_topic')?.value || '(ยังไม่ระบุ)';
+  const lang = document.getElementById('s_lang')?.value || 'th';
+  const detail = document.getElementById('s_detail')?.value || 'full';
+  const emphasis = document.getElementById('s_emphasis')?.value || '';
+
+  const rationale = document.getElementById('f_rationale')?.value || '';
+  const concept = document.getElementById('f_concept')?.value || '';
+  const proposal = document.getElementById('f_proposal')?.value || '';
+  const duration = document.getElementById('f_duration')?.value || '1 ปี';
+  const kpi = document.getElementById('f_kpi')?.value || '';
+  const outcome = document.getElementById('f_outcome')?.value || '';
+
+  const strategies = getActiveTags('strategyTags');
+  const targets = getActiveTags('targetTags');
+  const analysisMethods = getActiveTags('analysisTags');
+  const networks = getActiveTags('networkTags');
+
+  const criteria = [];
+  if (document.getElementById('crit-1')?.classList.contains('selected')) criteria.push('มุมมองแห่งอนาคต (Future Perspective) — สอดคล้องกับสภาพแวดล้อมทางเศรษฐกิจ สังคม วัฒนธรรม และค่านิยม (25 คะแนน)');
+  if (document.getElementById('crit-2')?.classList.contains('selected')) criteria.push('สาระครบถ้วนและชัดเจน (Comprehensive & Clear) — สะท้อนจุดหมายปลายทาง เข้าใจง่าย (25 คะแนน)');
+  if (document.getElementById('crit-3')?.classList.contains('selected')) criteria.push('แผนปฏิบัติที่ชัดเจน — มีวิธีการมุ่งสู่จุดหมาย ผลคุ้มค่าต่อบุคคลและองค์กร (20 คะแนน)');
+  if (document.getElementById('crit-4')?.classList.contains('selected')) criteria.push('แสดงความรู้-ทักษะตามมาตรฐานกำหนดตำแหน่ง เข้าใจระบบงานทั้งกว้างและลึก (30 คะแนน)');
+
+  const langLine = lang === 'en' ? 'Write the full document in English.' :
+    lang === 'both' ? 'Write each section in Thai first, followed by English translation.' :
+    'เขียนทั้งหมดเป็นภาษาไทย ใช้ภาษาวิชาการที่เหมาะสม';
+
+  const sectionGuide = detail === 'outline' ?
+    `สร้างเฉพาะโครงร่าง (Outline) ของทั้ง 9 หัวข้อ โดยระบุ bullet points หลักๆ ในแต่ละหัวข้อ ไม่เกิน 5 bullet ต่อหัวข้อ` :
+    detail === 'summary' ?
+    `สร้างเฉพาะ 4 หัวข้อหลัก: (1) หลักการและเหตุผล (2) บทวิเคราะห์/แนวความคิด (3) ข้อเสนอ (4) ตัวชี้วัดความสำเร็จ` :
+    `สร้างเอกสารครบทั้ง 9 หัวข้อ ตามกรอบ อบจ.นราธิวาส ดังนี้:
+  1. หลักการและเหตุผล
+  2. บทวิเคราะห์/แนวความคิด/ข้อเสนอ
+  3. รายละเอียดการดำเนินการพัฒนางาน
+  4. ผลที่คาดว่าจะเกิดขึ้น
+  5. ตัวชี้วัดความสำเร็จ
+  6. ระยะเวลาดำเนินการ
+  7. แนวทางติดตามประเมินผล
+  8. บรรณานุกรม
+  9. สรุปแนวคิด`;
+
+  const prompt = `═══════════════════════════════════════════════════════════
+  RTFC PROMPT — วิสัยทัศน์เพื่อพัฒนางาน (อบจ.นราธิวาส)
+  สร้างโดย Vision Prompt Builder v1.0
+═══════════════════════════════════════════════════════════
+
+คุณคือผู้เชี่ยวชาญด้านการเขียนเอกสารวิสัยทัศน์และแนวความคิดเพื่อพัฒนางาน 
+สำหรับข้าราชการองค์กรปกครองส่วนท้องถิ่น โดยเฉพาะ อบจ.นราธิวาส
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[A] ข้อมูลผู้ขอประเมิน
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- ชื่อ-สกุล: ${name}
+- ตำแหน่งปัจจุบัน: ${pos}
+- ขอเลื่อนสู่ระดับ: ${target}
+- หน่วยงาน: ${unit}
+- ยุทธศาสตร์ที่สอดคล้อง: ${strategies.length ? strategies.join(', ') : 'ยุทธศาสตร์การพัฒนาระบบบริการสุขภาพระดับปฐมภูมิ'}
+- กลุ่มเป้าหมาย: ${targets.length ? targets.join(', ') : '(ทั่วไป)'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[B] หัวข้อวิสัยทัศน์ที่ต้องการ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${topic}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[C] บริบทและข้อมูลพื้นฐานที่ต้องสอดแทรก
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${rationale ? `สถานการณ์/ปัญหา: ${rationale}` : ''}
+${concept ? `แนวคิดหลัก: ${concept}` : ''}
+${proposal ? `กิจกรรม/ข้อเสนอ: ${proposal}` : ''}
+${analysisMethods.length ? `วิธีวิเคราะห์ที่ต้องใช้: ${analysisMethods.join(', ')}` : ''}
+${networks.length ? `ภาคีเครือข่าย: ${networks.join(', ')}` : ''}
+${kpi ? `ตัวชี้วัด: ${kpi}` : ''}
+${outcome ? `ผลลัพธ์ที่คาดหวัง: ${outcome}` : ''}
+ระยะเวลา: ${duration}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[D] เกณฑ์การประเมินที่ต้องผ่าน (คะแนนเต็ม 100)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+เนื้อหาที่สร้างต้องตอบสนองเกณฑ์ต่อไปนี้:
+${criteria.map(c => `✓ ${c}`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[E] ข้อกำหนด RTFC (Real-Time Format Constraints)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. โครงสร้าง: ${sectionGuide}
+
+2. มาตรฐานตำแหน่ง: เนื้อหาต้องสะท้อนสมรรถนะระดับ ${target || 'ชำนาญการพิเศษ'} 
+   ตามมาตรฐานกำหนดตำแหน่งของ ก.ท. ได้แก่:
+   - ด้านการปฏิบัติ: ความรู้เชิงวิชาการและการประยุกต์ใช้
+   - ด้านการวางแผน: การวิเคราะห์และกำหนดเป้าหมายเชิงระบบ
+   - ด้านการประสานงาน: การบูรณาการภาคีเครือข่าย
+   - ด้านการบริการ: การถ่ายทอดความรู้และพัฒนาองค์กร
+
+3. ยุทธศาสตร์จังหวัด: เชื่อมโยงกับ ยุทธศาสตร์และกลยุทธ์การพัฒนาด้านสุขภาพ 
+   จังหวัดนราธิวาส พ.ศ.2566-2570 ดังนี้:
+   - ยุทธศาสตร์ที่ 1: พัฒนางานสาธารณสุขมูลฐาน
+   - ยุทธศาสตร์ที่ 2: ควบคุมและป้องกันโรคติดต่อและโรคไม่ติดต่อ
+   - ยุทธศาสตร์ที่ 3: พัฒนาระบบบริการสุขภาพระดับปฐมภูมิ
+   - ยุทธศาสตร์ที่ 4: ส่งเสริมการแพทย์แผนไทย
+   - ยุทธศาสตร์ที่ 5: ฟื้นฟูสมรรถภาพด้านการแพทย์
+   - ยุทธศาสตร์ที่ 6: พัฒนาการแพทย์ฉุกเฉินและระบบส่งต่อ
+
+4. ข้อกำหนดเนื้อหา:
+   ✓ ข้อเสนอต้องสามารถนำไปปฏิบัติได้จริง ไม่เพ้อฝัน
+   ✓ ต้องระบุตัวชี้วัดเชิงปริมาณและคุณภาพ
+   ✓ ต้องมีระยะเวลาเริ่มต้นและสิ้นสุดชัดเจน
+   ✓ ต้องอ้างอิงทฤษฎี/หลักฐานวิชาการสนับสนุน
+   ✓ ต้องสะท้อนบริบทพื้นที่จังหวัดนราธิวาส (พหุวัฒนธรรม)
+   ✓ ข้อเสนอต้องเป็นสิ่งที่ผู้ขอประเมินสามารถดำเนินการได้เอง
+
+5. ภาษาและรูปแบบ: ${langLine}
+   - ใช้ภาษาราชการที่เป็นทางการ สุภาพ และเป็นวิชาการ
+   - ใช้หัวข้อที่ชัดเจน มีลำดับเลขกำกับ
+${emphasis ? `\n6. เน้นพิเศษ: ${emphasis}` : ''}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[F] ตัวอย่างอ้างอิง
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ศึกษาจากตัวอย่างวิสัยทัศน์ของพยาบาลวิชาชีพชำนาญการที่ผ่านการประเมินแล้ว:
+- หัวข้อ: Developmental Evaluation (DE) ในการป้องกันการตั้งครรภ์ในวัยรุ่น
+- สถานที่: รพ.สต.บ้านบือเระ อ.บาเจาะ จ.นราธิวาส
+- โครงสร้าง: SWOT → TOWS Matrix → Flow Chart → ตัวชี้วัด
+เนื้อหาควรมีความลุ่มลึกและรายละเอียดในระดับเดียวกัน
+
+═══════════════════════════════════════════════════════════
+กรุณาสร้างเอกสารวิสัยทัศน์ตามข้อมูลและข้อกำหนดทั้งหมดด้านบน
+═══════════════════════════════════════════════════════════`;
+
+  document.getElementById('finalPromptOutput').textContent = prompt;
+
+  // Summary
+  const summary = `
+    <div style="display:grid;gap:6px">
+      <div>👤 ผู้ขอประเมิน: <strong style="color:var(--text)">${name}</strong></div>
+      <div>💼 ตำแหน่ง: <strong style="color:var(--text)">${pos} → ${target}</strong></div>
+      <div>🏥 หน่วยงาน: <strong style="color:var(--text)">${unit}</strong></div>
+      <div>📋 หัวข้อ: <strong style="color:var(--accent2)">${topic}</strong></div>
+      <div>🎯 ยุทธศาสตร์: <strong style="color:var(--text)">${strategies.length ? strategies.join(', ') : '-'}</strong></div>
+      <div>👥 กลุ่มเป้าหมาย: <strong style="color:var(--text)">${targets.length ? targets.join(', ') : '-'}</strong></div>
+      <div>📊 เกณฑ์: <strong style="color:var(--gold)">${criteria.length} ด้าน (100 คะแนน)</strong></div>
+      <div>⏱️ ระยะเวลา: <strong style="color:var(--text)">${duration}</strong></div>
+    </div>`;
+  document.getElementById('summaryOutput').innerHTML = summary;
+}
+
+// ---- Copy Functions ----
+function copyPrompt() {
+  const text = document.getElementById('promptPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast());
+}
+
+function copyFinalPrompt() {
+  const text = document.getElementById('finalPromptOutput').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast());
+}
+
+function showToast() {
+  const t = document.getElementById('copyToast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function downloadPrompt() {
+  const text = document.getElementById('finalPromptOutput').textContent;
+  const name = document.getElementById('s_name')?.value || 'vision';
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `prompt_vision_${name.replace(/\s/g,'_')}.txt`;
+  a.click();
+}
+
+function resetAll() {
+  if (confirm('รีเซ็ตข้อมูลทั้งหมดและเริ่มใหม่?')) {
+    document.querySelectorAll('input[type="text"],textarea').forEach(el => el.value = '');
+    document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+    document.querySelectorAll('.tag.active').forEach(el => {
+      el.classList.remove('active','green');
+    });
+    document.querySelectorAll('.criteria-card').forEach(el => el.classList.add('selected'));
+    goStep(1);
+    updatePrompt();
+  }
+}
+
+// ---- Init ----
+window.addEventListener('DOMContentLoaded', () => {
+  updatePrompt();
+});
+</script>
+
+</body>
+</html>

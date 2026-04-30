@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWOT & TOWS Guide — รพ.สต.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --green: #2D6A4F;
+      --green-l: #D8F3DC;
+      --green-m: #74C69D;
+      --red: #AE2012;
+      --red-l: #FFE8E5;
+      --red-m: #E07A6C;
+      --blue: #1B4F72;
+      --blue-l: #D6EAF8;
+      --blue-m: #5B9BD5;
+      --amber: #7D4E00;
+      --amber-l: #FFF3CD;
+      --amber-m: #F0A500;
+      --bg: #F7F6F2;
+      --bg2: #EDECEA;
+      --surface: #FFFFFF;
+      --border: #D9D7D0;
+      --text: #1A1A18;
+      --muted: #6B6860;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --radius: 10px;
+      --font: 'IBM Plex Sans Thai', 'IBM Plex Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* ─── HEADER ─── */
+    .app-header {
+      background: var(--green);
+      color: #fff;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      height: 56px;
+    }
+
+    .header-logo {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .header-logo span {
+      opacity: 0.65;
+      font-weight: 300;
+      margin-left: 4px;
+      font-size: 0.85rem;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .header-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 400;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .18s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ─── LAYOUT ─── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn .25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-sm {
+      padding: 1rem 1.25rem;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .section-lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    /* ─── INTRO ─── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .intro-item {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .intro-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .intro-body h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .intro-body p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .highlight-box {
+      background: var(--green-l);
+      border-left: 4px solid var(--green);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 0.9rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 500;
+      margin: 1.25rem 0;
+    }
+
+    /* ─── SWOT CARDS ─── */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 620px) {
+      .swot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swot-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .swot-header {
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .swot-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .swot-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .swot-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .swot-body {
+      padding: 0.75rem 1.1rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .swot-body ul {
+      margin-left: 1.1rem;
+    }
+
+    .swot-body li {
+      margin-bottom: 3px;
+    }
+
+    .swot-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .s-theme {
+      border-top: 3px solid var(--green);
+    }
+
+    .s-theme .swot-letter {
+      background: var(--green);
+    }
+
+    .s-theme .swot-tag {
+      background: var(--green-l);
+      color: var(--green);
+    }
+
+    .w-theme {
+      border-top: 3px solid var(--red);
+    }
+
+    .w-theme .swot-letter {
+      background: var(--red);
+    }
+
+    .w-theme .swot-tag {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    .o-theme {
+      border-top: 3px solid var(--blue);
+    }
+
+    .o-theme .swot-letter {
+      background: var(--blue);
+    }
+
+    .o-theme .swot-tag {
+      background: var(--blue-l);
+      color: var(--blue);
+    }
+
+    .t-theme {
+      border-top: 3px solid var(--amber);
+    }
+
+    .t-theme .swot-letter {
+      background: var(--amber);
+    }
+
+    .t-theme .swot-tag {
+      background: var(--amber-l);
+      color: var(--amber);
+    }
+
+    .axis-note {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .axis-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg2);
+      border-radius: 99px;
+      padding: 5px 12px;
+    }
+
+    .axis-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── TOWS TABLE ─── */
+    .tows-wrap {
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .tows-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 540px;
+    }
+
+    .tows-table th,
+    .tows-table td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    .tows-table th {
+      font-weight: 600;
+      font-size: 0.82rem;
+      background: var(--bg2);
+      text-align: center;
+    }
+
+    .tows-table .corner {
+      background: var(--bg);
+    }
+
+    .tows-table .row-head {
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-align: center;
+      background: var(--bg2);
+      writing-mode: horizontal-tb;
+    }
+
+    .strat-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .so-badge {
+      background: var(--green-l);
+      color: var(--green);
+    }
+
+    .wo-badge {
+      background: var(--blue-l);
+      color: var(--blue);
+    }
+
+    .st-badge {
+      background: var(--amber-l);
+      color: var(--amber);
+    }
+
+    .wt-badge {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    .tows-example {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ─── STEPS ─── */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--bg2);
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+    }
+
+    .step-circle {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .step-content {}
+
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .step-tip {
+      margin-top: 8px;
+      background: var(--amber-l);
+      border-left: 3px solid var(--amber-m);
+      padding: 7px 12px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.82rem;
+      color: var(--amber);
+      line-height: 1.65;
+    }
+
+    /* ─── PRACTICE ─── */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 620px) {
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .practice-box {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .pbox-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pbox-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .pbox-s .pbox-header {
+      background: var(--green-l);
+      color: var(--green);
+    }
+
+    .pbox-s .pbox-letter {
+      background: var(--green);
+    }
+
+    .pbox-w .pbox-header {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    .pbox-w .pbox-letter {
+      background: var(--red);
+    }
+
+    .pbox-o .pbox-header {
+      background: var(--blue-l);
+      color: var(--blue);
+    }
+
+    .pbox-o .pbox-letter {
+      background: var(--blue);
+    }
+
+    .pbox-t .pbox-header {
+      background: var(--amber-l);
+      color: var(--amber);
+    }
+
+    .pbox-t .pbox-letter {
+      background: var(--amber);
+    }
+
+    .pbox-body {
+      padding: 10px 12px;
+    }
+
+    /* Dropdown select */
+    .drop-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .drop-select {
+      width: 100%;
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 32px 7px 10px;
+      font-family: var(--font);
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color .15s;
+    }
+
+    .drop-select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .drop-select:hover {
+      border-color: var(--green-m);
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg2);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--font);
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .add-btn:hover {
+      background: var(--bg);
+      border-color: var(--green-m);
+      color: var(--green);
+    }
+
+    .add-btn svg {
+      flex-shrink: 0;
+    }
+
+    .tags-area {
+      min-height: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .tag-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      padding: 3px 9px 3px 10px;
+      border-radius: 99px;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .tag-item button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      line-height: 1;
+      opacity: 0.6;
+      font-size: 1rem;
+      transition: opacity .12s;
+    }
+
+    .tag-item button:hover {
+      opacity: 1;
+    }
+
+    .tag-s {
+      background: var(--green-l);
+      color: var(--green);
+    }
+
+    .tag-w {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    .tag-o {
+      background: var(--blue-l);
+      color: var(--blue);
+    }
+
+    .tag-t {
+      background: var(--amber-l);
+      color: var(--amber);
+    }
+
+    .manual-input-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .manual-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--font);
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color .15s;
+    }
+
+    .manual-input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .manual-input::placeholder {
+      color: var(--muted);
+    }
+
+    .manual-add-btn {
+      flex-shrink: 0;
+      background: var(--green-l);
+      border: 1px solid var(--green-m);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .manual-add-btn:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Generate button */
+    .gen-wrap {
+      text-align: center;
+      margin: 1.25rem 0;
+    }
+
+    .gen-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 32px;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+      box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gen-btn:hover {
+      background: #245940;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(45, 106, 79, 0.4);
+    }
+
+    .gen-btn:active {
+      transform: none;
+    }
+
+    .gen-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Result section */
+    .result-section {
+      display: none;
+      animation: fadeIn .3s ease;
+    }
+
+    .result-section.show {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--bg2);
+    }
+
+    .result-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .tows-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .tows-result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .result-card-header {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .so-header {
+      background: var(--green-l);
+      color: var(--green);
+      border-bottom: 1px solid #b7e4c7;
+    }
+
+    .wo-header {
+      background: var(--blue-l);
+      color: var(--blue);
+      border-bottom: 1px solid #aed6f1;
+    }
+
+    .st-header {
+      background: var(--amber-l);
+      color: var(--amber);
+      border-bottom: 1px solid #ffd591;
+    }
+
+    .wt-header {
+      background: var(--red-l);
+      color: var(--red);
+      border-bottom: 1px solid #f5c6c1;
+    }
+
+    .result-card-body {
+      padding: 12px 14px;
+    }
+
+    .strat-item {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--bg2);
+    }
+
+    .strat-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .strat-logic {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .strat-logic .logic-s {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .strat-logic .logic-w {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .strat-logic .logic-o {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .strat-logic .logic-t {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .strat-text {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+
+    .strat-example {
+      background: var(--bg);
+      border-left: 3px solid var(--green-m);
+      padding: 7px 11px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .so-example {
+      border-left-color: var(--green-m);
+    }
+
+    .wo-example {
+      border-left-color: var(--blue-m);
+    }
+
+    .st-example {
+      border-left-color: var(--amber-m);
+    }
+
+    .wt-example {
+      border-left-color: var(--red-m);
+    }
+
+    .result-note {
+      background: var(--bg2);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .result-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .empty-warning {
+      background: var(--amber-l);
+      border: 1px solid var(--amber-m);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--amber);
+      display: none;
+    }
+
+    .empty-warning.show {
+      display: block;
+    }
+
+    /* ─── RESET / UTILITY ─── */
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 18px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg2);
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .flex-end {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* ─── RESPONSIVE HEADER ─── */
+    @media (max-width: 600px) {
+      .header-logo span {
+        display: none;
+      }
+
+      .nav-btn {
+        font-size: 0.75rem;
+        padding: 5px 9px;
+      }
+
+      .page-wrap {
+        padding: 1.25rem 1rem 3rem;
+      }
+    }
+
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Active state for practice step counters */
+    .need-items {
+      border: 1.5px dashed var(--border);
+    }
+
+    .has-items {
+      border-color: var(--border);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-logo">SWOT & TOWS <span>สำหรับ รพ.สต.</span></div>
+      <nav class="header-nav">
+        <button class="nav-btn active" onclick="showSection('intro')">บทนำ</button>
+        <button class="nav-btn" onclick="showSection('swot')">SWOT คืออะไร</button>
+        <button class="nav-btn" onclick="showSection('tows')">TOWS Matrix</button>
+        <button class="nav-btn" onclick="showSection('steps')">ขั้นตอน</button>
+        <button class="nav-btn" onclick="showSection('practice')">ฝึกทำ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <div style="text-align: center; padding: 0.55rem 1rem; background: var(--bg2); border-bottom: 1px solid var(--border); font-size: 0.82rem;"> -->
+  <div style="text-align: center; padding: 0.55rem 1rem;  font-size: 0.82rem;">
+    <a href="vision_prompt_builder_claude.html"
+      style="color: var(--green); text-decoration: none; font-weight: 500; letter-spacing: 0.01em;">
+      Vision Prompt Builder (Claude)
+    </a>
+    ||
+    <a href="vision_prompt_builder_deepseek.html"
+      style="color: var(--green); text-decoration: none; font-weight: 500; letter-spacing: 0.01em;">
+      Vision Prompt Builder (DeepSeek)
+    </a>
+  </div>
+
+  <main class="page-wrap">
+
+    <!-- ─── INTRO ─── -->
+    <div id="sec-intro" class="section active">
+      <div class="card">
+        <p class="section-heading">ทำไม รพ.สต. ต้องรู้จัก SWOT & TOWS?</p>
+        <p class="section-lead">เครื่องมือนี้ช่วยให้เจ้าหน้าที่สาธารณสุขมองภาพรวมของหน่วยงานอย่างเป็นระบบ
+          และแปลงข้อมูลให้เป็นแผนงานที่ปฏิบัติได้จริงในพื้นที่ ไม่ใช่แค่เขียนแผนตามแบบฟอร์ม</p>
+        <div class="highlight-box">
+          SWOT = วิเคราะห์สถานการณ์อย่างรอบด้าน &nbsp;·&nbsp; TOWS = แปลงผลวิเคราะห์ให้เป็นกลยุทธ์จริง
+        </div>
+        <div class="intro-grid">
+          <div class="intro-item">
+            <div class="intro-num">1</div>
+            <div class="intro-body">
+              <h3>เรียนรู้ SWOT ก่อน</h3>
+              <p>ทำความเข้าใจ 4 มิติ: จุดแข็ง จุดอ่อน โอกาส และภัยคุกคาม พร้อมตัวอย่างในบริบท รพ.สต.</p>
+            </div>
+          </div>
+          <div class="intro-item">
+            <div class="intro-num">2</div>
+            <div class="intro-body">
+              <h3>ต่อด้วย TOWS Matrix</h3>
+              <p>นำผลการวิเคราะห์มาจับคู่ 4 แบบ เพื่อสร้างกลยุทธ์ที่นำไปสั่งการได้ทันที</p>
+            </div>
+          </div>
+          <div class="intro-item">
+            <div class="intro-num">3</div>
+            <div class="intro-body">
+              <h3>ดูขั้นตอนปฏิบัติจริง</h3>
+              <p>6 ขั้นตอนการทำ SWOT→TOWS ในการประชุมทีม พร้อมเคล็ดลับและข้อผิดพลาดที่พบบ่อย</p>
+            </div>
+          </div>
+          <div class="intro-item">
+            <div class="intro-num">4</div>
+            <div class="intro-body">
+              <h3>ฝึกทำด้วยตัวเอง</h3>
+              <p>เลือกข้อมูลจาก dropdown หรือกรอกเอง แล้วสร้างกลยุทธ์พร้อมตัวอย่างการเขียน</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex-end">
+          <button class="btn-secondary" onclick="showSection('swot')">เริ่มเลย: SWOT คืออะไร →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SWOT ─── -->
+    <div id="sec-swot" class="section">
+      <div class="card">
+        <p class="section-heading">SWOT — วิเคราะห์สถานการณ์ 4 มิติ</p>
+        <p class="section-lead">แบ่งเป็น 2 แกนหลัก: ปัจจัยภายใน (เราควบคุมได้) กับ ปัจจัยภายนอก (เราควบคุมไม่ได้) และ
+          เป็นประโยชน์ กับ เป็นอุปสรรค</p>
+        <div class="axis-note" style="margin-bottom:1.25rem;">
+          <div class="axis-pill">
+            <div class="axis-dot" style="background:var(--green)"></div>
+            S + W = ภายใน (เราเป็นเอง)
+          </div>
+          <div class="axis-pill">
+            <div class="axis-dot" style="background:var(--blue)"></div>
+            O + T = ภายนอก (สภาพแวดล้อมสร้าง)
+          </div>
+          <div class="axis-pill">
+            <div class="axis-dot" style="background:var(--green-m)"></div>
+            S + O = เป็นประโยชน์
+          </div>
+          <div class="axis-pill">
+            <div class="axis-dot" style="background:var(--red-m)"></div>
+            W + T = เป็นอุปสรรค
+          </div>
+        </div>
+        <div class="swot-grid">
+          <div class="swot-card s-theme">
+            <div class="swot-header">
+              <div class="swot-letter">S</div>
+              <div>
+                <div class="swot-title">Strengths — จุดแข็ง</div>
+                <div class="swot-subtitle">ภายใน · เป็นประโยชน์</div>
+              </div>
+            </div>
+            <div class="swot-body">
+              <span class="swot-tag">สิ่งที่ รพ.สต. ทำได้ดี มีอยู่แล้ว ควบคุมได้</span>
+              <ul>
+                <li>เจ้าหน้าที่ทำงานในพื้นที่นาน รู้จักชุมชนดี</li>
+                <li>ระบบ HIS บันทึกข้อมูลสุขภาพครอบคลุม</li>
+                <li>ทีมมีทักษะ Home Health Care และเยี่ยมบ้าน</li>
+                <li>มีความสัมพันธ์ที่ดีกับผู้นำชุมชนและ อสม.</li>
+                <li>โปรแกรมเฝ้าระวังโรคที่ดำเนินการต่อเนื่อง</li>
+              </ul>
+            </div>
+          </div>
+          <div class="swot-card w-theme">
+            <div class="swot-header">
+              <div class="swot-letter">W</div>
+              <div>
+                <div class="swot-title">Weaknesses — จุดอ่อน</div>
+                <div class="swot-subtitle">ภายใน · เป็นอุปสรรค</div>
+              </div>
+            </div>
+            <div class="swot-body">
+              <span class="swot-tag">สิ่งที่ยังขาด บกพร่อง หรือทำได้ไม่ดีพอ</span>
+              <ul>
+                <li>อัตรากำลังไม่เพียงพอ รับผิดชอบงานหลายด้าน</li>
+                <li>ครุภัณฑ์ทางการแพทย์ล้าสมัยหรือขาดแคลน</li>
+                <li>เจ้าหน้าที่บางส่วนขาดทักษะด้านสุขภาพจิต</li>
+                <li>ระบบส่งต่อผู้ป่วยยังไม่ราบรื่น</li>
+                <li>ขาดงบประมาณสำหรับกิจกรรมส่งเสริมสุขภาพ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="swot-card o-theme">
+            <div class="swot-header">
+              <div class="swot-letter">O</div>
+              <div>
+                <div class="swot-title">Opportunities — โอกาส</div>
+                <div class="swot-subtitle">ภายนอก · เป็นประโยชน์</div>
+              </div>
+            </div>
+            <div class="swot-body">
+              <span class="swot-tag">สภาพแวดล้อมภายนอกที่เอื้ออำนวย</span>
+              <ul>
+                <li>นโยบายรัฐส่งเสริมการดูแลผู้สูงอายุระยะยาว (LTC)</li>
+                <li>อสม. มีศักยภาพและได้รับการอบรมต่อเนื่อง</li>
+                <li>ชุมชนมีกองทุนสุขภาพตำบลที่เข้มแข็ง</li>
+                <li>เทคโนโลยี Telehealth เข้าถึงได้ง่ายขึ้น</li>
+                <li>เครือข่าย รพ.สต. ในพื้นที่มีความร่วมมือที่ดี</li>
+              </ul>
+            </div>
+          </div>
+          <div class="swot-card t-theme">
+            <div class="swot-header">
+              <div class="swot-letter">T</div>
+              <div>
+                <div class="swot-title">Threats — ภัยคุกคาม</div>
+                <div class="swot-subtitle">ภายนอก · เป็นอุปสรรค</div>
+              </div>
+            </div>
+            <div class="swot-body">
+              <span class="swot-tag">ปัจจัยภายนอกที่ส่งผลเสียหรือสร้างความเสี่ยง</span>
+              <ul>
+                <li>ประชากรสูงอายุเพิ่มขึ้น ภาระงานมากขึ้น</li>
+                <li>โรคติดต่อใหม่หรือการระบาดซ้ำ (ไข้เลือดออก, โควิด)</li>
+                <li>ประชาชนเข้าถึงข้อมูลสุขภาพผิดจากสื่อออนไลน์</li>
+                <li>บุคลากรสาธารณสุขลาออกหรือโอนย้ายบ่อย</li>
+                <li>งบประมาณจากส่วนกลางไม่แน่นอน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box">
+          วิธีจำง่าย: ถามก่อนว่า "ปัจจัยนี้อยู่ภายใน รพ.สต. ของเรา หรือมาจากภายนอก?" แล้วค่อยถามว่า "เป็นประโยชน์ หรือ
+          เป็นอุปสรรค?"
+        </div>
+        <div class="flex-end">
+          <button class="btn-secondary" onclick="showSection('tows')">ต่อไป: TOWS Matrix →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TOWS ─── -->
+    <div id="sec-tows" class="section">
+      <div class="card">
+        <p class="section-heading">TOWS Matrix — แปลง SWOT สู่กลยุทธ์</p>
+        <p class="section-lead">จับคู่ข้อมูลจาก SWOT ทั้ง 4 ด้านเข้าหากัน ได้กลยุทธ์ 4 แบบ
+          แต่ละแบบตอบโจทย์สถานการณ์ที่ต่างกัน</p>
+        <div class="tows-wrap">
+          <table class="tows-table">
+            <thead>
+              <tr>
+                <th class="corner"></th>
+                <th style="color:var(--blue)">O — โอกาสภายนอก</th>
+                <th style="color:var(--amber)">T — ภัยคุกคามภายนอก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-head" style="color:var(--green)">S<br><span
+                    style="font-weight:300;font-size:0.75rem">จุดแข็ง</span></td>
+                <td>
+                  <span class="strat-badge so-badge">SO — กลยุทธ์เชิงรุก</span><br>
+                  <strong>ใช้จุดแข็ง + คว้าโอกาส</strong>
+                  <div class="tows-example">เจ้าหน้าที่รู้จักชุมชน (S) + นโยบาย LTC (O)<br>→
+                    ขยายโปรแกรมดูแลผู้สูงอายุที่บ้านให้ครอบคลุมทุกกลุ่มเป้าหมาย</div>
+                </td>
+                <td>
+                  <span class="strat-badge st-badge">ST — กลยุทธ์เชิงป้องกัน</span><br>
+                  <strong>ใช้จุดแข็ง + สกัดกั้นภัย</strong>
+                  <div class="tows-example">ระบบ HIS ครอบคลุม (S) + ไข้เลือดออกระบาด (T)<br>→ ตั้ง War Room
+                    เฝ้าระวังรายสัปดาห์ด้วยข้อมูล real-time</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="row-head" style="color:var(--red)">W<br><span
+                    style="font-weight:300;font-size:0.75rem">จุดอ่อน</span></td>
+                <td>
+                  <span class="strat-badge wo-badge">WO — กลยุทธ์เชิงพัฒนา</span><br>
+                  <strong>ใช้โอกาส + เสริมจุดอ่อน</strong>
+                  <div class="tows-example">อสม. เก่ง (O) + ขาดกำลังคน (W)<br>→ พัฒนา อสม. เป็น Care Manager ดูแล case
+                    ผู้สูงอายุในชุมชน</div>
+                </td>
+                <td>
+                  <span class="strat-badge wt-badge">WT — กลยุทธ์เชิงรับ</span><br>
+                  <strong>ลดจุดอ่อน + หลีกเลี่ยงภัย</strong>
+                  <div class="tows-example">ขาดทักษะสุขภาพจิต (W) + ข้อมูลผิดออนไลน์ (T)<br>→
+                    อบรมเจ้าหน้าที่และสร้างช่องทางสื่อสารสุขภาพที่เชื่อถือได้</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="highlight-box">
+          ความต่างสำคัญ: SWOT บอกว่า "เรามีอะไร" · TOWS บอกว่า "เราจะทำอะไรกับสิ่งที่มี" — TOWS
+          จึงนำไปสู่แผนปฏิบัติการได้ทันที
+        </div>
+        <div class="flex-end">
+          <button class="btn-secondary" onclick="showSection('steps')">ต่อไป: ขั้นตอนปฏิบัติจริง →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── STEPS ─── -->
+    <div id="sec-steps" class="section">
+      <div class="card">
+        <p class="section-heading">6 ขั้นตอน: ทำ SWOT→TOWS ในการประชุมทีม</p>
+        <p class="section-lead">สามารถทำเสร็จในการประชุมเดียว ใช้เวลาประมาณ 2–3 ชั่วโมง
+          เหมาะสำหรับการวางแผนงานประจำปีหรือเมื่อสถานการณ์เปลี่ยน</p>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-circle">1</div>
+            <div class="step-content">
+              <div class="step-title">เตรียมทีมและข้อมูล</div>
+              <div class="step-desc">ดึงทุกคนเข้าร่วม ทั้งหัวหน้า PCU, นักวิชาการสาธารณสุข, พยาบาลวิชาชีพ, และตัวแทน
+                อสม. เตรียมรายงานประจำปี ข้อมูลโรคในพื้นที่ สถิติประชากร และนโยบายสาธารณสุขที่เกี่ยวข้องในปีนั้น</div>
+              <div class="step-tip">เคล็ดลับ: ใช้ sticky notes สี 4 สีแทนแต่ละหมวด S/W/O/T — ทุกคนมีสิทธิ์เขียนและแปะ
+                สร้างบรรยากาศที่ทุกเสียงมีคุณค่า</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">2</div>
+            <div class="step-content">
+              <div class="step-title">ระดมสมองแยก S / W / O / T</div>
+              <div class="step-desc">ตั้งคำถามให้ชัดเจนในแต่ละหมวด เช่น "เราทำอะไรได้ดีกว่า รพ.สต. อื่นในพื้นที่?" (S)
+                หรือ "นโยบายใดที่รัฐออกมาแล้วเรายังใช้ประโยชน์ไม่เต็มที่?" (O) ให้เวลาแต่ละหมวดประมาณ 10–15 นาที</div>
+              <div class="step-tip">ข้อสำคัญ: ระวังสับสน S กับ O — "อสม. เก่ง" ถ้าเราพัฒนาฝึกอบรมขึ้นมาเอง = จุดแข็ง (S)
+                แต่ถ้าเป็นศักยภาพของ อสม. ที่มีอยู่ในชุมชน = โอกาส (O)</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+            <div class="step-content">
+              <div class="step-title">คัดเลือก 3–5 ข้อต่อหมวด</div>
+              <div class="step-desc">โหวตหรือจัดลำดับความสำคัญ เลือกเฉพาะสิ่งที่ "มีผลต่อสุขภาพชุมชนจริงๆ"
+                ในบริบทของปีนั้น ไม่ใช่เขียนทุกอย่างที่นึกออก เพราะจะทำให้ TOWS ซับซ้อนเกินไป</div>
+              <div class="step-tip">ถ้าได้เกิน 10 ข้อต่อหมวด = เนื้อหาเยอะเกินไป
+                ให้จับกลุ่มข้อที่คล้ายกันและรวมเป็นข้อเดียว</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">4</div>
+            <div class="step-content">
+              <div class="step-title">สร้าง TOWS Matrix — จับคู่ 4 ช่อง</div>
+              <div class="step-desc">วาดตาราง 2×2 ใส่ S/W แนวตั้ง O/T แนวนอน แล้วถามในแต่ละช่อง: "ถ้าเอา ___ มาใช้กับ
+                ___ จะเกิดกลยุทธ์อะไร?" ควรได้กลยุทธ์อย่างน้อย 1–2 ข้อต่อช่อง รวมทั้งหมด 4–8 กลยุทธ์</div>
+              <div class="step-tip">เน้น SO และ WO ก่อน (เชิงรุก + พัฒนา) เพราะเป็นโอกาสที่ควรไม่พลาด แล้วค่อยทำ ST และ
+                WT (เชิงป้องกัน)</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">5</div>
+            <div class="step-content">
+              <div class="step-title">แปลงกลยุทธ์ → แผนปฏิบัติการ</div>
+              <div class="step-desc">แต่ละกลยุทธ์ต้องตอบ: ใครรับผิดชอบ (who) ทำอะไรกันแน่ (what) เริ่มและเสร็จเมื่อไหร่
+                (when) และวัดผลอย่างไร (KPI เช่น จำนวน case ที่ดูแล, อัตราการเยี่ยมบ้าน, ร้อยละความครอบคลุมการตรวจ)
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle">6</div>
+            <div class="step-content">
+              <div class="step-title">ทบทวนทุก 6 เดือน หรือเมื่อสถานการณ์เปลี่ยน</div>
+              <div class="step-desc">บริบทในพื้นที่เปลี่ยนตลอด เช่น โรคระบาดใหม่ นโยบายงบประมาณปรับ บุคลากรเปลี่ยน
+                SWOT/TOWS จึงไม่ใช่งานทำครั้งเดียวแล้วเสร็จ แต่เป็นเครื่องมือที่ควรอัปเดตสม่ำเสมอ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-end" style="margin-top:1.25rem;">
+          <button class="btn-secondary" onclick="showSection('practice')">ลองฝึกทำเอง →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PRACTICE ─── -->
+    <div id="sec-practice" class="section">
+      <div class="card" style="margin-bottom:1rem;">
+        <p class="section-heading">ฝึกทำ SWOT + TOWS ของ รพ.สต. คุณ</p>
+        <p class="section-lead">เลือกจาก dropdown ข้อความที่เป็นไปได้ หรือพิมพ์เพิ่มเองได้เลย
+          สามารถเลือกหลายข้อในแต่ละหมวด จากนั้นกด "สร้างกลยุทธ์ TOWS" เพื่อดูผลพร้อมตัวอย่างการเขียน</p>
+      </div>
+
+      <div class="practice-grid">
+        <!-- S -->
+        <div class="practice-box pbox-s" id="box-s">
+          <div class="pbox-header">
+            <div class="pbox-letter">S</div>
+            จุดแข็ง (Strengths)
+            <span class="count-badge" id="cnt-s" style="margin-left:auto;background:var(--green)">0</span>
+          </div>
+          <div class="pbox-body">
+            <div class="drop-wrap">
+              <select class="drop-select" id="drop-s" onchange="addFromDrop('s')">
+                <option value="">— เลือกจุดแข็ง —</option>
+                <option>เจ้าหน้าที่ทำงานในพื้นที่นานกว่า 5 ปี คุ้นเคยชุมชนดี</option>
+                <option>มีระบบ HIS บันทึกข้อมูลสุขภาพประชาชนครอบคลุม</option>
+                <option>ทีมมีทักษะ Home Health Care และเยี่ยมบ้านได้ดี</option>
+                <option>มีความสัมพันธ์ที่ดีกับผู้นำชุมชน อบต. และ อสม.</option>
+                <option>โปรแกรมเฝ้าระวังโรคดำเนินการต่อเนื่องและมีผล</option>
+                <option>บุคลากรผ่านการอบรมพัฒนาทักษะสม่ำเสมอ</option>
+                <option>มีคลินิกโรคเรื้อรัง (DM/HT) ที่ดำเนินการได้อย่างมีคุณภาพ</option>
+                <option>ระบบส่งต่อผู้ป่วยฉุกเฉินมีประสิทธิภาพ</option>
+                <option>มีงบประมาณกองทุน UC สนับสนุนกิจกรรม</option>
+                <option>เจ้าหน้าที่มีทักษะด้านสุขศึกษาและการสื่อสารสุขภาพ</option>
+              </select>
+            </div>
+            <div class="tags-area" id="tags-s"></div>
+            <div class="manual-input-wrap">
+              <input type="text" class="manual-input" id="manual-s" placeholder="พิมพ์จุดแข็งอื่นๆ..."
+                onkeydown="if(event.key==='Enter')addManual('s')">
+              <button class="manual-add-btn" onclick="addManual('s')">+ เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- W -->
+        <div class="practice-box pbox-w" id="box-w">
+          <div class="pbox-header">
+            <div class="pbox-letter">W</div>
+            จุดอ่อน (Weaknesses)
+            <span class="count-badge" id="cnt-w" style="margin-left:auto;background:var(--red)">0</span>
+          </div>
+          <div class="pbox-body">
+            <div class="drop-wrap">
+              <select class="drop-select" id="drop-w" onchange="addFromDrop('w')">
+                <option value="">— เลือกจุดอ่อน —</option>
+                <option>อัตรากำลังไม่เพียงพอ รับผิดชอบงานหลายโปรแกรม</option>
+                <option>ครุภัณฑ์ทางการแพทย์บางชิ้นล้าสมัยหรือขาดแคลน</option>
+                <option>เจ้าหน้าที่บางส่วนขาดทักษะด้านสุขภาพจิตชุมชน</option>
+                <option>ระบบส่งต่อผู้ป่วยไปโรงพยาบาลแม่ข่ายยังไม่ราบรื่น</option>
+                <option>ขาดงบประมาณสำหรับกิจกรรมส่งเสริมสุขภาพในชุมชน</option>
+                <option>การบันทึกข้อมูลยังไม่ครบถ้วนและล่าช้า</option>
+                <option>ขาดแพทย์ประจำ ต้องรอแพทย์ออกหน่วย</option>
+                <option>บุคลากรมีอัตราการลาออกหรือโอนย้ายสูง</option>
+                <option>สถานที่และอาคารคับแคบ ไม่เพียงพอ</option>
+                <option>ขาดทักษะการใช้เทคโนโลยีสารสนเทศทางการแพทย์</option>
+              </select>
+            </div>
+            <div class="tags-area" id="tags-w"></div>
+            <div class="manual-input-wrap">
+              <input type="text" class="manual-input" id="manual-w" placeholder="พิมพ์จุดอ่อนอื่นๆ..."
+                onkeydown="if(event.key==='Enter')addManual('w')">
+              <button class="manual-add-btn" onclick="addManual('w')"
+                style="background:var(--red-l);border-color:var(--red-m);color:var(--red);">+ เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- O -->
+        <div class="practice-box pbox-o" id="box-o">
+          <div class="pbox-header">
+            <div class="pbox-letter">O</div>
+            โอกาส (Opportunities)
+            <span class="count-badge" id="cnt-o" style="margin-left:auto;background:var(--blue)">0</span>
+          </div>
+          <div class="pbox-body">
+            <div class="drop-wrap">
+              <select class="drop-select" id="drop-o" onchange="addFromDrop('o')">
+                <option value="">— เลือกโอกาส —</option>
+                <option>นโยบายรัฐส่งเสริมการดูแลผู้สูงอายุระยะยาว (LTC)</option>
+                <option>อสม. มีศักยภาพสูงและได้รับการอบรมต่อเนื่อง</option>
+                <option>ชุมชนมีกองทุนสุขภาพตำบลที่เข้มแข็ง</option>
+                <option>เทคโนโลยี Telehealth และ mHealth เข้าถึงได้ง่ายขึ้น</option>
+                <option>เครือข่าย รพ.สต. ในพื้นที่มีความร่วมมือที่ดี</option>
+                <option>นโยบาย 3 หมอ ส่งเสริมการดูแลสุขภาพในชุมชน</option>
+                <option>โรงเรียนและวัดในพื้นที่พร้อมร่วมมือด้านสุขภาพ</option>
+                <option>องค์กรปกครองส่วนท้องถิ่น (อบต.) สนับสนุนงบประมาณ</option>
+                <option>มีแหล่งทุนวิจัยหรือโครงการจากหน่วยงานภายนอก</option>
+                <option>ประชาชนตระหนักด้านสุขภาพมากขึ้นหลังโควิด-19</option>
+              </select>
+            </div>
+            <div class="tags-area" id="tags-o"></div>
+            <div class="manual-input-wrap">
+              <input type="text" class="manual-input" id="manual-o" placeholder="พิมพ์โอกาสอื่นๆ..."
+                onkeydown="if(event.key==='Enter')addManual('o')">
+              <button class="manual-add-btn" onclick="addManual('o')"
+                style="background:var(--blue-l);border-color:var(--blue-m);color:var(--blue);">+ เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- T -->
+        <div class="practice-box pbox-t" id="box-t">
+          <div class="pbox-header">
+            <div class="pbox-letter">T</div>
+            ภัยคุกคาม (Threats)
+            <span class="count-badge" id="cnt-t" style="margin-left:auto;background:var(--amber)">0</span>
+          </div>
+          <div class="pbox-body">
+            <div class="drop-wrap">
+              <select class="drop-select" id="drop-t" onchange="addFromDrop('t')">
+                <option value="">— เลือกภัยคุกคาม —</option>
+                <option>ประชากรสูงอายุเพิ่มขึ้นอย่างรวดเร็ว ภาระงานมากขึ้น</option>
+                <option>โรคติดต่อใหม่หรือการระบาดซ้ำ (ไข้เลือดออก, โควิด)</option>
+                <option>ประชาชนเข้าถึงข้อมูลสุขภาพผิดจากสื่อออนไลน์</option>
+                <option>บุคลากรสาธารณสุขลาออกหรือโอนย้ายบ่อย</option>
+                <option>งบประมาณจากส่วนกลางลดลงหรือไม่แน่นอน</option>
+                <option>โรคไม่ติดต่อเรื้อรัง (NCD) เพิ่มขึ้นในชุมชน</option>
+                <option>ประชาชนอพยพออกนอกพื้นที่ ชุมชนเล็กลง</option>
+                <option>ภัยพิบัติหรือสภาพอากาศที่ไม่แน่นอน (น้ำท่วม, ฝุ่น PM2.5)</option>
+                <option>การแพร่ระบาดของยาเสพติดในชุมชน</option>
+                <option>มาตรฐานและเกณฑ์ประเมินจากส่วนกลางเข้มงวดขึ้น</option>
+              </select>
+            </div>
+            <div class="tags-area" id="tags-t"></div>
+            <div class="manual-input-wrap">
+              <input type="text" class="manual-input" id="manual-t" placeholder="พิมพ์ภัยคุกคามอื่นๆ..."
+                onkeydown="if(event.key==='Enter')addManual('t')">
+              <button class="manual-add-btn" onclick="addManual('t')"
+                style="background:var(--amber-l);border-color:var(--amber-m);color:var(--amber);">+ เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-warn" class="empty-warning">
+        กรุณาเลือกหรือกรอกข้อมูลอย่างน้อย 1 ข้อในแต่ละหมวด S, W, O, T ก่อนสร้างกลยุทธ์
+      </div>
+
+      <div class="gen-wrap">
+        <button class="gen-btn" onclick="generateTOWS()" id="gen-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="13 2 13 9 20 9" />
+            <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9.34" />
+            <polygon points="18 2 22 6 12 16 8 16 8 12 18 2" />
+          </svg>
+          สร้างกลยุทธ์ TOWS
+        </button>
+      </div>
+
+      <!-- ─── RESULT ─── -->
+      <div id="result-section" class="result-section">
+        <div class="card">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <h2>ผลกลยุทธ์ TOWS</h2>
+            <button class="btn-secondary" onclick="resetAll()"
+              style="margin-left:auto;font-size:0.78rem;padding:5px 12px;">เริ่มใหม่</button>
+          </div>
+          <div class="tows-result-grid">
+            <div class="result-card">
+              <div class="result-card-header so-header">
+                <span style="font-size:1rem">SO</span> กลยุทธ์เชิงรุก — ใช้จุดแข็งคว้าโอกาส
+              </div>
+              <div class="result-card-body" id="result-so"></div>
+            </div>
+            <div class="result-card">
+              <div class="result-card-header wo-header">
+                <span style="font-size:1rem">WO</span> กลยุทธ์เชิงพัฒนา — ใช้โอกาสเสริมจุดอ่อน
+              </div>
+              <div class="result-card-body" id="result-wo"></div>
+            </div>
+            <div class="result-card">
+              <div class="result-card-header st-header">
+                <span style="font-size:1rem">ST</span> กลยุทธ์เชิงป้องกัน — ใช้จุดแข็งสกัดกั้นภัย
+              </div>
+              <div class="result-card-body" id="result-st"></div>
+            </div>
+            <div class="result-card">
+              <div class="result-card-header wt-header">
+                <span style="font-size:1rem">WT</span> กลยุทธ์เชิงรับ — ลดจุดอ่อนหลีกเลี่ยงภัย
+              </div>
+              <div class="result-card-body" id="result-wt"></div>
+            </div>
+          </div>
+          <div class="result-note">
+            <strong>วิธีใช้ผลลัพธ์นี้:</strong> กลยุทธ์เหล่านี้เป็นจุดเริ่มต้นที่ได้จากการจับคู่ข้อมูล
+            ทีมควรนำไปหารือเพิ่มเติมเพื่อกำหนดผู้รับผิดชอบ ระยะเวลา และ KPI ที่วัดผลได้จริง
+            ก่อนบรรจุลงในแผนปฏิบัติการประจำปีของ รพ.สต.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer style="text-align: center; padding: 2rem 1rem; font-size: 0.8rem; color: var(--muted);">
+    Copyright 2026, by Tech for Ummah
+  </footer>
+
+  <script>
+    const state = { s: [], w: [], o: [], t: [] };
+
+    /* ─── NAV ─── */
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+      const ids = ['intro', 'swot', 'tows', 'steps', 'practice'];
+      document.querySelectorAll('.nav-btn')[ids.indexOf(id)].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── TAG MANAGEMENT ─── */
+    function addFromDrop(type) {
+      const sel = document.getElementById('drop-' + type);
+      const val = sel.value.trim();
+      if (!val) return;
+      addTag(type, val);
+      sel.value = '';
+    }
+
+    function addManual(type) {
+      const inp = document.getElementById('manual-' + type);
+      const val = inp.value.trim();
+      if (!val) return;
+      addTag(type, val);
+      inp.value = '';
+    }
+
+    function addTag(type, text) {
+      if (state[type].includes(text)) return;
+      state[type].push(text);
+      renderTags(type);
+    }
+
+    function removeTag(type, idx) {
+      state[type].splice(idx, 1);
+      renderTags(type);
+    }
+
+    function renderTags(type) {
+      const container = document.getElementById('tags-' + type);
+      const counter = document.getElementById('cnt-' + type);
+      container.innerHTML = '';
+      state[type].forEach((text, i) => {
+        const tag = document.createElement('div');
+        tag.className = 'tag-item tag-' + type;
+        tag.innerHTML = `<span>${text}</span><button onclick="removeTag('${type}',${i})" title="ลบ">×</button>`;
+        container.appendChild(tag);
+      });
+      counter.textContent = state[type].length;
+    }
+
+    /* ─── TOWS GENERATION ─── */
+    function generateTOWS() {
+      const warn = document.getElementById('empty-warn');
+      if (!state.s.length || !state.w.length || !state.o.length || !state.t.length) {
+        warn.classList.add('show');
+        return;
+      }
+      warn.classList.remove('show');
+
+      const S = state.s; const W = state.w;
+      const O = state.o; const T = state.t;
+
+      /* Build strategies with examples */
+      const soStrats = buildStrategies('so', S, O);
+      const woStrats = buildStrategies('wo', W, O);
+      const stStrats = buildStrategies('st', S, T);
+      const wtStrats = buildStrategies('wt', W, T);
+
+      renderResult('result-so', soStrats, 'so');
+      renderResult('result-wo', woStrats, 'wo');
+      renderResult('result-st', stStrats, 'st');
+      renderResult('result-wt', wtStrats, 'wt');
+
+      const res = document.getElementById('result-section');
+      res.classList.add('show');
+      setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+
+    function buildStrategies(type, A, B) {
+      /* Pick up to 2 combos */
+      const results = [];
+      const maxA = Math.min(A.length, 2);
+      const maxB = Math.min(B.length, 2);
+      for (let i = 0; i < maxA; i++) {
+        for (let j = 0; j < maxB && results.length < 2; j++) {
+          results.push({ a: A[i], b: B[j], strat: makeStrategy(type, A[i], B[j]), example: makeExample(type, A[i], B[j]) });
+        }
+      }
+      return results;
+    }
+
+    function makeStrategy(type, a, b) {
+      const aShort = a.length > 40 ? a.substring(0, 40) + '...' : a;
+      const bShort = b.length > 40 ? b.substring(0, 40) + '...' : b;
+      const templates = {
+        so: [
+          `นำ "${aShort}" เป็นกลไกหลักในการขับเคลื่อน "${bShort}" ให้เกิดผลเป็นรูปธรรมในชุมชน`,
+          `พัฒนาโปรแกรมเชิงรุกโดยอาศัย "${aShort}" เพื่อใช้ประโยชน์จาก "${bShort}" ให้เต็มที่`,
+        ],
+        wo: [
+          `ใช้ "${bShort}" เป็นทรัพยากรเสริมเพื่อแก้ไขปัญหา "${aShort}"`,
+          `สร้างความร่วมมือโดยอาศัย "${bShort}" มาช่วยเติมเต็มจุดอ่อนที่ "${aShort}"`,
+        ],
+        st: [
+          `ระดมจุดแข็ง "${aShort}" เพื่อสร้างระบบป้องกันและรับมือกับ "${bShort}"`,
+          `พัฒนากลไกเฝ้าระวังโดยใช้ "${aShort}" ลดผลกระทบจาก "${bShort}"`,
+        ],
+        wt: [
+          `วางแผนลด "${aShort}" พร้อมกันกับการหลีกเลี่ยงความเสี่ยงจาก "${bShort}"`,
+          `จัดลำดับความสำคัญและสร้างแผนฉุกเฉินเพื่อรับมือทั้ง "${aShort}" และ "${bShort}"`,
+        ],
+      };
+      const pool = templates[type];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function makeExample(type, a, b) {
+      const examples = {
+        so: [
+          'ตัวอย่างการเขียนแผน: จัดทำโครงการ "ดูแลสุขภาพชุมชนเชิงรุก" โดยระบุกลุ่มเป้าหมาย 100 ครัวเรือน กำหนดผู้รับผิดชอบ ระยะเวลา 6 เดือน และ KPI: ร้อยละ 80 ของกลุ่มเป้าหมายได้รับการดูแลครบตามเกณฑ์',
+          'ตัวอย่างการเขียนแผน: พัฒนาโปรแกรมติดตามผลโดยใช้ Line Official Account แจ้งเตือนนัดหมาย วัดผลด้วยอัตราการมารับบริการตามนัด เป้าหมาย ≥ 85%',
+        ],
+        wo: [
+          'ตัวอย่างการเขียนแผน: จัดทำ MOU กับ อบต. เพื่อสนับสนุนงบประมาณและบุคลากรเสริม 2 อัตรา ภายในไตรมาส 1 วัดผลด้วยจำนวนกิจกรรมที่ดำเนินการได้เพิ่มขึ้น',
+          'ตัวอย่างการเขียนแผน: อบรม อสม. 20 คน ให้ทำหน้าที่ Care Coordinator ดูแล case ที่ยังขาดการดูแล วัดผลด้วยจำนวน case ที่ได้รับการดูแลเพิ่มขึ้นภายใน 3 เดือน',
+        ],
+        st: [
+          'ตัวอย่างการเขียนแผน: จัดตั้ง "ทีม Rapid Response" ใช้ข้อมูลในระบบแจ้งเตือนทีมภายใน 24 ชั่วโมงเมื่อพบผู้ป่วยกลุ่มเสี่ยง เป้าหมาย: ตอบสนองได้ภายใน 48 ชั่วโมง',
+          'ตัวอย่างการเขียนแผน: สร้าง "เครือข่ายสุขภาพหมู่บ้าน" โดยใช้ความสัมพันธ์ที่มีอยู่กับชุมชน เพื่อกระจายข้อมูลที่ถูกต้องและลดผลกระทบจากข่าวสารที่ไม่ถูกต้อง',
+        ],
+        wt: [
+          'ตัวอย่างการเขียนแผน: ทบทวนและจัดลำดับความสำคัญของโปรแกรมงาน ลดงานที่ไม่ส่งผลต่อสุขภาพชุมชนโดยตรง พร้อมจัดทำแผนรองรับสถานการณ์ฉุกเฉินแบบเบ็ดเสร็จ',
+          'ตัวอย่างการเขียนแผน: จัดทำคู่มือปฏิบัติงานและ SOP เพื่อลดการพึ่งพาบุคคลเฉพาะ รับมือกับการโอนย้ายบุคลากรและความไม่แน่นอนของงบประมาณ',
+        ],
+      };
+      const pool = examples[type];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function renderResult(containerId, strats, type) {
+      const el = document.getElementById(containerId);
+      if (!strats.length) { el.innerHTML = '<p style="font-size:0.82rem;color:var(--muted)">ไม่มีข้อมูลเพียงพอสำหรับสร้างกลยุทธ์</p>'; return; }
+
+      const labelMap = { so: ['logic-s', 'logic-o'], wo: ['logic-w', 'logic-o'], st: ['logic-s', 'logic-t'], wt: ['logic-w', 'logic-t'] };
+      const [cls1, cls2] = labelMap[type];
+
+      el.innerHTML = strats.map(s => `
+    <div class="strat-item">
+      <div class="strat-logic">
+        <span class="${cls1}">${s.a.length > 32 ? s.a.substring(0, 32) + '…' : s.a}</span>
+        <span style="opacity:.5">+</span>
+        <span class="${cls2}">${s.b.length > 32 ? s.b.substring(0, 32) + '…' : s.b}</span>
+      </div>
+      <div class="strat-text">${s.strat}</div>
+      <div class="strat-example ${type}-example">${s.example}</div>
+    </div>
+  `).join('');
+    }
+
+    function resetAll() {
+      ['s', 'w', 'o', 't'].forEach(type => {
+        state[type] = [];
+        renderTags(type);
+        document.getElementById('drop-' + type).value = '';
+        document.getElementById('manual-' + type).value = '';
+      });
+      document.getElementById('result-section').classList.remove('show');
+      document.getElementById('empty-warn').classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+
+</html>
