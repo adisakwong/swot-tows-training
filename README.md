@@ -8,7 +8,10 @@
 
 | ไฟล์ | คำอธิบาย |
 |------|----------|
-| `index.html` | หน้าหลักของระบบ SWOT & TOWS Training |
+| `index.html` | โครงสร้างหน้าหลักของระบบ SWOT & TOWS Training |
+| `style.css` | ไฟล์ตกแต่งความสวยงาม (CSS) ของระบบ |
+| `script.js` | ไฟล์ควบคุมการทำงาน (JavaScript) ของระบบและส่วน Login |
+| `Code.gs` | โค้ด Google Apps Script (Backend) สำหรับตรวจสอบรหัสผ่าน |
 | `vision_prompt_builder_claude.html` | เครื่องมือสร้าง Vision Prompt สำหรับ Claude AI |
 | `vision_prompt_builder_deepseek.html` | เครื่องมือสร้าง Vision Prompt สำหรับ DeepSeek AI |
 
