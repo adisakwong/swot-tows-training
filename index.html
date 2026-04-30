@@ -1070,10 +1070,135 @@
     .has-items {
       border-color: var(--border);
     }
+
+    /* ─── LOGIN SYSTEM ─── */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 1;
+      visibility: visible;
+      transition: all 0.3s ease;
+    }
+
+    .login-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .login-card h2 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-family: var(--font);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-l);
+    }
+
+    .login-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .login-btn:hover {
+      background: #245940;
+    }
+
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <h2>🔒 เข้าสู่ระบบ</h2>
+      <div style="font-size: 0.95rem; font-weight: 600; color: var(--green); margin-bottom: 1rem; margin-top: -0.2rem;">SWOT-TOWS Training & Vision Prompt Builder</div>
+      <p>กรุณาใส่รหัสผ่านเพื่อเข้าใช้งานระบบ</p>
+      <form id="loginForm">
+        <input type="password" id="passwordInput" class="login-input" placeholder="รหัสผ่าน" required>
+        <button type="submit" id="loginBtn" class="login-btn">เข้าสู่ระบบ</button>
+        <div id="loginError" class="login-error">รหัสผ่านไม่ถูกต้อง</div>
+      </form>
+    </div>
+  </div>
 
   <header class="app-header">
     <div class="header-inner">
@@ -1084,6 +1209,7 @@
         <button class="nav-btn" onclick="showSection('tows')">TOWS Matrix</button>
         <button class="nav-btn" onclick="showSection('steps')">ขั้นตอน</button>
         <button class="nav-btn" onclick="showSection('practice')">ฝึกทำ</button>
+        <button id="logoutBtn" class="logout-btn" style="display:none;" onclick="logout()">ออกจากระบบ</button>
       </nav>
     </div>
   </header>
@@ -1776,6 +1902,82 @@
       document.getElementById('result-section').classList.remove('show');
       document.getElementById('empty-warn').classList.remove('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── LOGIN SYSTEM ─── */
+    // NOTE: เปลี่ยน URL นี้เป็น Web App URL ของคุณที่ได้จากการ Deploy Google Apps Script (Code.gs)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQSIvw1dGkP4eWp15JWe2NaM4agxPE6nrXDAfWwpcKf-CNN4Li4vHTMei-St2mi41bbw/exec';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkLoginState();
+
+      const loginForm = document.getElementById('loginForm');
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const password = document.getElementById('passwordInput').value;
+        const loginBtn = document.getElementById('loginBtn');
+        const errorDiv = document.getElementById('loginError');
+
+        if (!password) return;
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'กำลังตรวจสอบ...';
+        errorDiv.style.display = 'none';
+
+        if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+          // โหมดทดสอบ (เมื่อยังไม่ได้ใส่ SCRIPT_URL)
+          // จำลองว่าล็อกอินสำเร็จ เพื่อให้ผู้ใช้ทดลองได้
+          setTimeout(() => {
+            loginSuccess();
+          }, 1000);
+          return;
+        }
+
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'login', password: password })
+          });
+
+          const result = await response.json();
+
+          if (result.status === 'success') {
+            loginSuccess();
+          } else {
+            errorDiv.textContent = result.message || 'รหัสผ่านไม่ถูกต้อง';
+            errorDiv.style.display = 'block';
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'เข้าสู่ระบบ';
+          }
+        } catch (error) {
+          console.error('Login error:', error);
+          errorDiv.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อ (CORS หรือ URL ไม่ถูกต้อง)';
+          errorDiv.style.display = 'block';
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'เข้าสู่ระบบ';
+        }
+      });
+    });
+
+    function loginSuccess() {
+      localStorage.setItem('swot_isLoggedIn', 'true');
+      document.getElementById('loginOverlay').classList.add('hidden');
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      document.getElementById('passwordInput').value = '';
+    }
+
+    function checkLoginState() {
+      const isLoggedIn = localStorage.getItem('swot_isLoggedIn');
+      if (isLoggedIn === 'true') {
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('swot_isLoggedIn');
+      document.getElementById('loginOverlay').classList.remove('hidden');
+      document.getElementById('logoutBtn').style.display = 'none';
     }
   </script>
 
